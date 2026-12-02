@@ -372,3 +372,13 @@ An External can present a single [local ASN](external.md#local-asn) to the exter
 The same rules apply to it: it can not be an ASN of the External's own fabric, and it produces a warning if it is an
 ASN of another fabric or the local ASN of an External in another fabric. Two fabrics using the same local ASN can
 not reach each other through external systems.
+
+## Switch NOS Details on Multi-Domain fabrics
+
+Cumulus Linux names a mutli-domain fabric as a multi-plane fabric. In Cumulus Linux when both the switch and the host side NIC are from NVIDIA the end user can benefit from Hardware Plane Load Balancing (hwplb). The switch side configuration for hwplb invovles using a [draft BGP SAFI](https://www.ietf.org/archive/id/draft-tantsura-idr-unreachability-safi-00.html). From the draft,
+
+>"... "Unreachability Information" that allows the propagation of prefix unreachability information through BGP without affecting the installation or removal of routes in the Routing Information Base (RIB) or Forwarding Information Base (FIB). ..."
+
+The unreachability information is learned and distributed by the switches using BGP, similar to exisiting SAFI's. The information is sent to the host using [LLDP](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-2/Link-Layer-Discovery-Protocol/#bgp-unreachable-prefix-tlv). The TLV is named "unreachable-prefix" as is not described in the Cumulus Linux Docs
+
+At this time the unreachability SAFI is exclusive to Cumulus Linux.
