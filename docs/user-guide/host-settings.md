@@ -412,15 +412,24 @@ the transceiver or a breakout cable of some kind.
 
 Often the system needs a reboot or a cold boot for changes to be applied.
 
-### Plane Load Balancing
+## Plane Load Balancing
 
-In a multi domain network architecture every NIC on the host will have a connection to two different planes. The planes increase the resilience of the network. When both the NIC and the switch are Spectrum-X Ethernet from NVIDIA, the NIC should be configured for Hardware Plane Load Balancing (HWPLB). If only the NIC is Spectrum-X Etherent, ConnectX-8 for example, then Software Plane Load Balancing (SWPLB) should be used. NVIDIA provides a [validated solution stack](https://networking-docs.nvidia.com/software/spectrumx-solution-stack#nvidiatab-b300) on its website to ensure the correct versions are used.
+Hosts connecting to multiple planes in a multi-domain archictecture shall breakout their NICS to a number equal to the number of planes.
+For example in a dual plane architecture a nic must be split in two, one half of the nic to one plane and one half to the other.
+The planes increase the resilience of the network. When both the NIC and the switch are Spectrum-X Ethernet from NVIDIA,
+the NIC should be configured for Hardware Plane Load Balancing (HWPLB). If only the NIC is Spectrum-X Ethernet, ConnectX-8 or ConnectX-9
+for example, then Software Plane Load Balancing (SWPLB) should be used. An overview of the switch side of HWPLB is [here](multi-fabric.md#switch-nos-details-on-multi-domain-fabrics).
+NVIDIA provides a [validated solution stack](https://networking-docs.nvidia.com/software/spectrumx-solution-stack#nvidiatab-b300)
+on its website to ensure the correct versions are used. The links below are pinned to v2.4.0 LTS versions.
 
-#### Host Side HWPLB
+### Host Side HWPLB
 
-With both NVIDIA switches and NICS hwplb allows for the communication and reception of [EVPN unreachability information](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/EVPN-Enhancements/#evpn-unreachability-in-disjoined-planes). The switch keeps track of an "Unreachable SAFI" and the host learns of the unreachable routes via [BGP-LLDP](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-3/Border-Gateway-Protocol-BGP/Optional-BGP-Configuration/#bgp-lldp-unreachability-in-disjoined-planes). NVIDIA has a [Kuberentes Network Operator](https://docs.nvidia.com/networking/display/kubernetes26100/spectrum-x/spectrum-x.html#how-spectrum-x-works-on-kubernetes) to assist in the configuration of hosts.
+With both NVIDIA switches running Cumulus Linux and ConnectX-8 or ConnectX-9 NICs HWPLB allows for the communication and reception of [EVPN unreachability information](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/EVPN-Enhancements/#evpn-unreachability-in-disjoined-planes).
+The switch keeps track of an "Unreachable SAFI" and the host learns of the unreachable routes via [BGP-LLDP](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-3/Border-Gateway-Protocol-BGP/Optional-BGP-Configuration/#bgp-lldp-unreachability-in-disjoined-planes).
+NVIDIA has a [Kubernetes Network Operator](https://docs.nvidia.com/networking/display/kubernetes26100/spectrum-x/spectrum-x.html#how-spectrum-x-works-on-kubernetes) to assist in the configuration of hosts.
 
+### Host Side SWPLB
 
-#### Host Side SWPLB
-
-If the host is using ConnectX NICs and the switches are a non-NVIDIA based ASIC then host should use swplb. [Spectrum-X NCCL Plugin](https://networking-docs.nvidia.com/hpcxum/2.52/spectrum-x-nccl-plugin) should be installed and used on the host, along with [HPC-X](https://developer.nvidia.com/networking/hpc-x). The download link is at the bottom of the page, under "Resources", Download tab.
+If the host is using ConnectX NICs and the switches are not NVIDIA the host should use SWPLB.
+[Spectrum-X NCCL Plugin](https://networking-docs.nvidia.com/hpcxum/2.52/spectrum-x-nccl-plugin) should be installed
+and used on the host, along with [HPC-X](https://developer.nvidia.com/networking/hpc-x).

@@ -7,33 +7,62 @@ before running VLAB.
 
 First, initialize Fabricator by running `hhfab init --dev --gws=2`. This command creates the `fab.yaml` file, which is the main configuration file for the fabric. The `--gws=2` flag enables the gateway and adds two of them. This command supports several customization options that are listed in the output of `hhfab init --help`.
 
-```console
-ubuntu@docs:~$ hhfab init --dev --gws=2
-10:26:45 INF Hedgehog Fabricator version=v0.47.4
-10:26:45 INF Generated initial config
-10:26:45 INF Adjust configs (incl. credentials, modes, subnets, etc.) file=fab.yaml
-10:26:45 INF Include wiring (fabric/gateway) files (.yaml) or adjust imported ones dir=include
-```
+
+=== "Broadcom SONiC"
+    ```console
+    ubuntu@vlab:~$ hhfab init --dev --gws=2
+    10:26:45 INF Hedgehog Fabricator version=v0.51.5
+    10:26:45 INF Generated initial config
+    10:26:45 INF Adjust configs (incl. credentials, modes, subnets, etc.) file=fab.yaml
+    10:26:45 INF Include wiring (fabric/gateway) files (.yaml) or adjust imported ones dir=include
+    ```
+
+
+=== "Cumulus Linux VX"
+    ```console
+    ubuntu@vlab:~$ hhfab init --dev --gws=2 --include-cumulus
+    10:26:45 INF Hedgehog Fabricator version=v0.51.5
+    10:26:45 INF Generated initial config
+    10:26:45 INF Adjust configs (incl. credentials, modes, subnets, etc.) file=fab.yaml
+    10:26:45 INF Include wiring (fabric/gateway) files (.yaml) or adjust imported ones dir=include
+    ```
+
+
 ## VLAB Topology
 
 ### Spine-Leaf
 
 To generate a spine-leaf topology, use `hhfab vlab gen`:
 
-```console
-ubuntu@docs:~$ hhfab vlab gen
-17:33:13 INF Hedgehog Fabricator version=v0.47.4
-17:33:13 INF Building VLAB wiring diagram fabricMode=spine-leaf
-17:33:13 INF >>> profile=vs
-17:33:13 INF >>> spinesCount=2 fabricLinksCount=2 meshLinksCount=0
-17:33:13 INF >>> eslagLeafGroups=2
-17:33:13 INF >>> gateways=2 gatewayUplinks=2 gatewayDriver=kernel
-17:33:13 INF >>> orphanLeafsCount=1
-17:33:13 INF >>> eslagServers=2 unbundledServers=1 bundledServers=1 multihomedServers=0
-17:33:13 INF >>> externalBGPCount=0 externalStaticCount=0 externalStaticProxyCount=0
-17:33:13 INF >>> externalEslagConnCount=0 externalOrphanConnCount=0
-17:33:13 INF Generated wiring file name=vlab.generated.yaml
-```
+=== "Broadcom SONiC"
+    ```console
+    ubuntu@vlab:~$ hhfab vlab gen
+    16:38:48 INF Hedgehog Fabricator version=v0.51.5
+    16:38:48 INF Building VLAB wiring diagram fabricMode=spine-leaf
+    16:38:48 INF >>> profile=vs
+    16:38:48 INF >>> spinesCount=2 fabricLinksCount=2 meshLinksCount=0 numberedLinks=false
+    16:38:48 INF >>> eslagLeafGroups=2
+    16:38:48 INF >>> orphanLeafsCount=1
+    16:38:48 INF >>> eslagServers=2 unbundledServers=1 bundledServers=1 multihomedServers=0
+    16:38:48 INF >>> externalBGPCount=0 externalStaticCount=0 externalStaticProxyCount=0
+    16:38:48 INF >>> externalEslagConnCount=0 externalOrphanConnCount=0
+    16:38:48 INF Generated wiring file name=vlab.generated.yaml
+    ```
+
+=== "Cumulus Linux VX"
+    ```console
+    ubuntu@vlab:~$ hhfab vlab gen --sp=cumulus-vx
+    16:35:30 INF Hedgehog Fabricator version=v0.51.5
+    16:35:30 INF Building VLAB wiring diagram fabricMode=spine-leaf
+    16:35:30 INF >>> profile=cumulus-vx
+    16:35:30 INF >>> spinesCount=2 fabricLinksCount=2 meshLinksCount=0 numberedLinks=false
+    16:35:30 INF >>> eslagLeafGroups=2
+    16:35:30 INF >>> orphanLeafsCount=1
+    16:35:30 INF >>> eslagServers=2 unbundledServers=1 bundledServers=1 multihomedServers=0
+    16:35:30 INF >>> externalBGPCount=0 externalStaticCount=0 externalStaticProxyCount=0
+    16:35:30 INF >>> externalEslagConnCount=0 externalOrphanConnCount=0
+    16:35:30 INF Generated wiring file name=vlab.generated.yaml
+    ```
 
 You can customize the topology with flags like `--spines-count` and `--eslag-leaf-groups`. For a complete list of options, run `hhfab vlab gen -h`.
 
@@ -171,14 +200,17 @@ You can jump [to the instructions](#build-the-installer-and-start-vlab) to start
 
 ### Mesh
 
+!!! note "Cumulus Linux"
+    At this time mesh is not supported on Cumulus Linux.
+
 To run the mesh topology, which does away with spine switches and connects leaves directly to each other,
 use the `--mesh-links-count` flag.
 This flag allows you to specify how many mesh links should be created between each pair of leaves.
 For example, to create a mesh topology with 2 links between each pair of leaves, run:
 
 ```console
-ubuntu@docs:~$ hhfab vlab gen --mesh-links-count 2
-18:14:56 INF Hedgehog Fabricator version=v0.47.4
+ubuntu@vlab:~$ hhfab vlab gen --mesh-links-count 2
+18:14:56 INF Hedgehog Fabricator version=v0.51.5
 18:14:56 INF Building VLAB wiring diagram fabricMode=spine-leaf
 18:14:56 INF >>> profile=vs
 18:14:56 INF >>> spinesCount=0 fabricLinksCount=0 meshLinksCount=2
@@ -310,20 +342,40 @@ topology requests 22 vCPUs and 23 GiB of RAM, it is 6 virtual machines, and stil
 The lightweight spine-leaf topology is 2 ESLAG leaves, 1 spine, 1 ESLAG
 Host, and 1 normal host. To launch the lightweight spine-leaf topology use the following command:
 
-```console
-ubuntu@docs:~$ hhfab vlab gen --eslag-leaf-groups=2 --spines-count=1 --bundled-servers=0 --eslag-servers=1 --unbundled-servers=1
-18:27:19 INF Hedgehog Fabricator version=v0.47.4
-18:27:19 INF Building VLAB wiring diagram fabricMode=spine-leaf
-18:27:19 INF >>> profile=vs
-18:27:19 INF >>> spinesCount=1 fabricLinksCount=2 meshLinksCount=0
-18:27:19 INF >>> eslagLeafGroups=2
-18:27:19 INF >>> gateways=1 gatewayUplinks=1 gatewayDriver=kernel
-18:27:19 INF >>> orphanLeafsCount=0
-18:27:19 INF >>> eslagServers=1 unbundledServers=1 bundledServers=0 multihomedServers=0
-18:27:19 INF >>> externalBGPCount=0 externalStaticCount=0 externalStaticProxyCount=0
-18:27:19 INF >>> externalEslagConnCount=0 externalOrphanConnCount=0
-18:27:19 INF Generated wiring file name=vlab.generated.yaml
-```
+=== "Broadcom SONiC"
+
+    ```console
+    ubuntu@vlab:~$ hhfab vlab gen --eslag-leaf-groups=2 --spines-count=1 --bundled-servers=0 --eslag-servers=1 --unbundled-servers=1
+    18:27:19 INF Hedgehog Fabricator version=v0.51.5
+    18:27:19 INF Building VLAB wiring diagram fabricMode=spine-leaf
+    18:27:19 INF >>> profile=vs
+    18:27:19 INF >>> spinesCount=1 fabricLinksCount=2 meshLinksCount=0
+    18:27:19 INF >>> eslagLeafGroups=2
+    18:27:19 INF >>> gateways=1 gatewayUplinks=1 gatewayDriver=kernel
+    18:27:19 INF >>> orphanLeafsCount=0
+    18:27:19 INF >>> eslagServers=1 unbundledServers=1 bundledServers=0 multihomedServers=0
+    18:27:19 INF >>> externalBGPCount=0 externalStaticCount=0 externalStaticProxyCount=0
+    18:27:19 INF >>> externalEslagConnCount=0 externalOrphanConnCount=0
+    18:27:19 INF Generated wiring file name=vlab.generated.yaml
+    ```
+
+=== "Cumulus Linux VX"
+
+    ```console
+    ubuntu@vlab:~$ hhfab vlab gen --sp=cumulus-vx --eslag-leaf-groups=2 --spines-count=1 --bundled-servers=0 --eslag-servers=1 --unbundled-servers=1
+    18:27:19 INF Hedgehog Fabricator version=v0.51.5
+    18:27:19 INF Building VLAB wiring diagram fabricMode=spine-leaf
+    18:27:19 INF >>> profile=vs
+    18:27:19 INF >>> spinesCount=1 fabricLinksCount=2 meshLinksCount=0
+    18:27:19 INF >>> eslagLeafGroups=2
+    18:27:19 INF >>> gateways=1 gatewayUplinks=1 gatewayDriver=kernel
+    18:27:19 INF >>> orphanLeafsCount=0
+    18:27:19 INF >>> eslagServers=1 unbundledServers=1 bundledServers=0 multihomedServers=0
+    18:27:19 INF >>> externalBGPCount=0 externalStaticCount=0 externalStaticProxyCount=0
+    18:27:19 INF >>> externalEslagConnCount=0 externalOrphanConnCount=0
+    18:27:19 INF Generated wiring file name=vlab.generated.yaml
+    ```
+
 
 The lightweight spine-leaf topology looks like this:
 
@@ -439,8 +491,8 @@ prerequisites for running the VLAB.
 
 To build and start the virtual machines, use `hhfab vlab up`. This command runs in the foreground and does not return, which allows you to stop all VLAB VMs by pressing `Ctrl + C`.
 ```console
-ubuntu@docs:~$ hhfab vlab up
-17:25:31 INF Hedgehog Fabricator version=v0.43.1
+ubuntu@vlab:~$ hhfab vlab up
+17:25:31 INF Hedgehog Fabricator version=v0.51.5
 17:25:31 INF Wiring hydrated successfully mode=if-not-present
 17:25:31 INF VLAB config loaded file=vlab/config.yaml
 17:25:31 INF Downloader cache=/home/ubuntu/.hhfab-cache/v1 repo=ghcr.io prefix=githedgehog
@@ -500,7 +552,7 @@ provisioning and installing the software. After switches are installed you can u
 You can select device you want to access or pass the name using the `--vm` flag.
 
 ```console
-ubuntu@docs:~$ hhfab vlab ssh
+ubuntu@vlab:~$ hhfab vlab ssh
 Use the arrow keys to navigate: ↓ ↑ → ←  and / toggles search
 Select target for ssh:
   🦔 control-1
