@@ -375,9 +375,8 @@ not reach each other through external systems.
 
 ## Switch NOS Details on Multi-Domain Fabrics
 
-Cumulus Linux calls a multi-domain fabric a multi-plane fabric. In Cumulus Linux version 5.18.2 or greater,
-when both the switch and the host side NIC are from NVIDIA the end user can benefit from Hardware Plane Load Balancing (HWPLB).
-The switch side configuration for HWPLB involves using a [draft BGP SAFI](https://datatracker.ietf.org/doc/draft-tantsura-idr-unreachability-safi/).
+Cumulus Linux calls a multi-domain fabric a multi-plane fabric. Hardware Plane Load Balancing (HWPLB) requires Cumulus Linux version 5.18.2 or later, and host-side NICs from NVIDIA.
+The switch-side configuration for HWPLB involves using a [draft BGP SAFI](https://datatracker.ietf.org/doc/draft-tantsura-idr-unreachability-safi/).
 From the draft,
 
 > This document defines a new BGP Subsequent Address Family Identifier
@@ -390,8 +389,8 @@ unreachable prefixes for monitoring, debugging, and coordination
 purposes while maintaining complete separation from the active
 routing plane.
 
-The unreachability information is learned and distributed by the switches using BGP, similar to existing SAFIs.
+Switches exchange unreachability information over BGP, like existing SAFIs.
 The information is sent to the host using [LLDP](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-2/Link-Layer-Discovery-Protocol/#bgp-unreachable-prefix-tlv).
-The TLV is named "unreachable-prefix" and its format isn't documented in the Cumulus Linux Docs.
+The Type-Length-Value (TLV) is named "unreachable-prefix" and its format isn't documented in the Cumulus Linux documentation.
 
-At this time the Unreachability SAFI and BGP-LLDP are exclusive to Cumulus Linux version 5.18.2 and greater, and not available on SONiC fabrics.
+At this time the Unreachability SAFI and BGP-LLDP are exclusive to Cumulus Linux version 5.18.2 or later, and are not available on SONiC fabrics.

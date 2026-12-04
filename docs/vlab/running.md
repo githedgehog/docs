@@ -9,7 +9,8 @@ First, initialize Fabricator by running `hhfab init --dev --gws=2`. This command
 creates the `fab.yaml` file, which is the main configuration file for the fabric.
 The `--gws=2` flag enables the gateway and adds two of them. This command supports
 several customization options that are listed in the output of `hhfab init --help`.
-The version of Cumulus Linux VX is old and not aligned with the validated versions for Spectrum-X.
+VLAB can run Broadcom SONiC and Cumulus Linux VX. The version of Cumulus Linux
+VX is older than the validated versions for Spectrum-X.
 Cumulus Linux VX is no longer distributed. Users are encouraged to use [dsx-air](https://dsx-air.nvidia.com/login)
 for the latest version of Cumulus Linux.
 
@@ -226,7 +227,6 @@ ubuntu@vlab:~$ hhfab vlab gen --mesh-links-count 2
 15:25:35 INF >>> externalBGPCount=0 externalStaticCount=0 externalStaticProxyCount=0
 15:25:35 INF >>> externalEslagConnCount=0 externalOrphanConnCount=0
 15:25:35 INF Generated wiring file name=vlab.generated.yaml
-
 ```
 
 The default topology generated in this case will have 2 ESLAG leaves and 1 orphan leaf. Below is the corresponding diagram:
