@@ -5,7 +5,13 @@ before running VLAB.
 
 ## Initialize VLAB
 
-First, initialize Fabricator by running `hhfab init --dev --gws=2`. This command creates the `fab.yaml` file, which is the main configuration file for the fabric. The `--gws=2` flag enables the gateway and adds two of them. This command supports several customization options that are listed in the output of `hhfab init --help`.
+First, initialize Fabricator by running `hhfab init --dev --gws=2`. This command
+creates the `fab.yaml` file, which is the main configuration file for the fabric.
+The `--gws=2` flag enables the gateway and adds two of them. This command supports
+several customization options that are listed in the output of `hhfab init --help`.
+The version of Cumulus Linux VX is old and not aligned with the validated versions for Spectrum-X.
+Cumulus Linux VX is no longer distributed, users are encouraged to use [dsx-air](https://dsx-air.nvidia.com/login)
+for the latest version of Cumulus Linux.
 
 
 === "Broadcom SONiC"
