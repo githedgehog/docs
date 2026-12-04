@@ -390,14 +390,14 @@ Some [network
 architectures](https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/networking-physical-topologies.html#multi-plane-topology-approach)
 employ a [multi-domain](multi-fabric.md) fabric with servers that have
 a network card with a single cage. In this case the NIC should be split into
-the same number physical functions (PF) as planes. NIC vendors have different CLI utilities to manage
+the same number of physical functions (PF) as there are planes. NIC vendors have different CLI utilities to manage
 this on their cards.
 
 NVIDIA / Mellanox use the [mlxconfig
 utility](https://networking-docs.nvidia.com/mftswum/4221526lts/mlxconfig-changing-device-configuration-tool). To see the
 capabilities of the card use the `mlxconfig -d <device> show_confs` command.
-Look for the `NUM_OF_PF`,`NUM_OF_PLANES`, and `MODULE_SPLIT_M0` in your cards
-capabilities. Each card has different capabilities, the
+Look for the `NUM_OF_PF`, `NUM_OF_PLANES`, and `MODULE_SPLIT_M0` settings in your card's
+capabilities. Each card has different capabilities. The ConnectX-8
 [documentation](https://networking-docs.nvidia.com/connectx8hw/port-configurations) for the
 Cx-8 tells you the values to set based on the architecture of the network.
 
@@ -414,22 +414,21 @@ Often the system needs a reboot or a cold boot for changes to be applied.
 
 ## Plane Load Balancing
 
-Hosts connecting to multiple planes in a multi-domain architecture must break out their NICs to a number equal to the number of planes.
-For example in a dual plane architecture a NIC must be split in two, one half of the NIC to one plane and one half to the other.
-The planes increase the resilience of the network. When both the NIC and the switch are Spectrum-X Ethernet from NVIDIA,
-the NIC should be configured for Hardware Plane Load Balancing (HWPLB). If only the NIC is Spectrum-X Ethernet, ConnectX-8 or ConnectX-9
-for example, then Software Plane Load Balancing (SWPLB) should be used. See [Switch NOS Details on Multi-Domain Fabrics](multi-fabric.md#switch-nos-details-on-multi-domain-fabrics).
-NVIDIA provides a [validated solution stack](https://networking-docs.nvidia.com/software/spectrumx-solution-stack#nvidiatab-b300)
-on its website to ensure the correct versions are used. The links below are pinned to v2.4.0 LTS versions of the validated solution stack.
+Hosts connecting to multiple planes in a multi-domain architecture must split each NIC into as many ports as there are planes.
+For example, in a dual-plane architecture, a NIC is split in two, with one half connected to each plane.
+When both the NIC and the switch are Spectrum-X Ethernet from NVIDIA,
+the NIC should be configured for Hardware Plane Load Balancing (HWPLB). If only the NIC is Spectrum-X Ethernet (for example ConnectX-8 or ConnectX-9),
+then Software Plane Load Balancing (SWPLB) should be used. For the switch-side of HWPLB see [Switch NOS Details on Multi-Domain Fabrics](multi-fabric.md#switch-nos-details-on-multi-domain-fabrics).
+NVIDIA publishes a [validated solution stack](https://networking-docs.nvidia.com/software/spectrumx-solution-stack#nvidiatab-b300)
+that lists compatible versions. The NVIDIA links below are pinned to v2.4.0 LTS versions of the validated solution stack.
 
-### Host Side HWPLB
+### Host-Side HWPLB
 
-With both NVIDIA switches running Cumulus Linux and ConnectX-8 or ConnectX-9 NICs HWPLB lets the NIC receive [EVPN unreachability information](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/EVPN-Enhancements/#evpn-unreachability-in-disjoined-planes).
-The switch keeps track of an "Unreachability SAFI" and the host learns of the unreachable routes via [BGP-LLDP](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-3/Border-Gateway-Protocol-BGP/Optional-BGP-Configuration/#bgp-lldp-unreachability-in-disjoined-planes).
-NVIDIA has a [Kubernetes Network Operator](https://docs.nvidia.com/networking/display/kubernetes26100/spectrum-x/spectrum-x.html#how-spectrum-x-works-on-kubernetes) to assist in the configuration of hosts.
+When the switches run Cumulus Linux and the hosts use ConnectX-8 or ConnectX-9 NICs, HWPLB lets the NIC receive [EVPN unreachability information](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/EVPN-Enhancements/#evpn-unreachability-in-disjoined-planes).
+The switch exchanges unreachable prefixes using the "Unreachability SAFI" and the host learns of the unreachable routes via [BGP-LLDP](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-3/Border-Gateway-Protocol-BGP/Optional-BGP-Configuration/#bgp-lldp-unreachability-in-disjoined-planes).
+NVIDIA has a [Kubernetes Network Operator](https://docs.nvidia.com/networking/display/kubernetes26100/spectrum-x/spectrum-x.html#how-spectrum-x-works-on-kubernetes) that helps configure the hosts.
 
-### Host Side SWPLB
+### Host-Side SWPLB
 
-If the host is using ConnectX NICs and the switches are not NVIDIA the host should use SWPLB. The
-[Spectrum-X NCCL Plugin](https://networking-docs.nvidia.com/hpcxum/2.52/spectrum-x-nccl-plugin) should be installed
-and used on the host, along with [HPC-X](https://developer.nvidia.com/networking/hpc-x).
+If the host is using ConnectX NICs and the switches are not NVIDIA, use SWPLB. Install the
+[Spectrum-X NCCL Plugin](https://networking-docs.nvidia.com/hpcxum/2.52/spectrum-x-nccl-plugin) and [HPC-X](https://developer.nvidia.com/networking/hpc-x) on the host.
