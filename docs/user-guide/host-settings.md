@@ -390,7 +390,7 @@ Some [network
 architectures](https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/networking-physical-topologies.html#multi-plane-topology-approach)
 employ a [multi-domain](multi-fabric.md) fabric with servers that have
 a network card with a single cage. In this case the NIC should be split into
-two physical functions (PF). NIC vendors have different CLI utilities to manage
+the same number physical functions (PF) as planes. NIC vendors have different CLI utilities to manage
 this on their cards.
 
 NVIDIA / Mellanox use the [mlxconfig
@@ -414,22 +414,22 @@ Often the system needs a reboot or a cold boot for changes to be applied.
 
 ## Plane Load Balancing
 
-Hosts connecting to multiple planes in a multi-domain archictecture shall breakout their NICS to a number equal to the number of planes.
-For example in a dual plane architecture a nic must be split in two, one half of the nic to one plane and one half to the other.
+Hosts connecting to multiple planes in a multi-domain architecture must break out their NICs to a number equal to the number of planes.
+For example in a dual plane architecture a NIC must be split in two, one half of the NIC to one plane and one half to the other.
 The planes increase the resilience of the network. When both the NIC and the switch are Spectrum-X Ethernet from NVIDIA,
 the NIC should be configured for Hardware Plane Load Balancing (HWPLB). If only the NIC is Spectrum-X Ethernet, ConnectX-8 or ConnectX-9
-for example, then Software Plane Load Balancing (SWPLB) should be used. An overview of the switch side of HWPLB is [here](multi-fabric.md#switch-nos-details-on-multi-domain-fabrics).
+for example, then Software Plane Load Balancing (SWPLB) should be used. See [Switch NOS Details on Multi-Domain Fabrics](multi-fabric.md#switch-nos-details-on-multi-domain-fabrics).
 NVIDIA provides a [validated solution stack](https://networking-docs.nvidia.com/software/spectrumx-solution-stack#nvidiatab-b300)
-on its website to ensure the correct versions are used. The links below are pinned to v2.4.0 LTS versions.
+on its website to ensure the correct versions are used. The links below are pinned to v2.4.0 LTS versions of the validated solution stack.
 
 ### Host Side HWPLB
 
-With both NVIDIA switches running Cumulus Linux and ConnectX-8 or ConnectX-9 NICs HWPLB allows for the communication and reception of [EVPN unreachability information](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/EVPN-Enhancements/#evpn-unreachability-in-disjoined-planes).
-The switch keeps track of an "Unreachable SAFI" and the host learns of the unreachable routes via [BGP-LLDP](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-3/Border-Gateway-Protocol-BGP/Optional-BGP-Configuration/#bgp-lldp-unreachability-in-disjoined-planes).
+With both NVIDIA switches running Cumulus Linux and ConnectX-8 or ConnectX-9 NICs HWPLB lets the NIC receive [EVPN unreachability information](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/EVPN-Enhancements/#evpn-unreachability-in-disjoined-planes).
+The switch keeps track of an "Unreachability SAFI" and the host learns of the unreachable routes via [BGP-LLDP](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-3/Border-Gateway-Protocol-BGP/Optional-BGP-Configuration/#bgp-lldp-unreachability-in-disjoined-planes).
 NVIDIA has a [Kubernetes Network Operator](https://docs.nvidia.com/networking/display/kubernetes26100/spectrum-x/spectrum-x.html#how-spectrum-x-works-on-kubernetes) to assist in the configuration of hosts.
 
 ### Host Side SWPLB
 
-If the host is using ConnectX NICs and the switches are not NVIDIA the host should use SWPLB.
+If the host is using ConnectX NICs and the switches are not NVIDIA the host should use SWPLB. The
 [Spectrum-X NCCL Plugin](https://networking-docs.nvidia.com/hpcxum/2.52/spectrum-x-nccl-plugin) should be installed
 and used on the host, along with [HPC-X](https://developer.nvidia.com/networking/hpc-x).
