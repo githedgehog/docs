@@ -10,7 +10,7 @@ creates the `fab.yaml` file, which is the main configuration file for the fabric
 The `--gws=2` flag enables the gateway and adds two of them. This command supports
 several customization options that are listed in the output of `hhfab init --help`.
 The version of Cumulus Linux VX is old and not aligned with the validated versions for Spectrum-X.
-Cumulus Linux VX is no longer distributed, users are encouraged to use [dsx-air](https://dsx-air.nvidia.com/login)
+Cumulus Linux VX is no longer distributed. Users are encouraged to use [dsx-air](https://dsx-air.nvidia.com/login)
 for the latest version of Cumulus Linux.
 
 
@@ -216,17 +216,17 @@ For example, to create a mesh topology with 2 links between each pair of leaves,
 
 ```console
 ubuntu@vlab:~$ hhfab vlab gen --mesh-links-count 2
-18:14:56 INF Hedgehog Fabricator version=v0.51.5
-18:14:56 INF Building VLAB wiring diagram fabricMode=spine-leaf
-18:14:56 INF >>> profile=vs
-18:14:56 INF >>> spinesCount=0 fabricLinksCount=0 meshLinksCount=2
-18:14:56 INF >>> eslagLeafGroups=2
-18:14:56 INF >>> gateways=2 gatewayUplinks=2 gatewayDriver=kernel
-18:14:56 INF >>> orphanLeafsCount=1
-18:14:56 INF >>> eslagServers=2 unbundledServers=1 bundledServers=1 multihomedServers=0
-18:14:56 INF >>> externalBGPCount=0 externalStaticCount=0 externalStaticProxyCount=0
-18:14:56 INF >>> externalEslagConnCount=0 externalOrphanConnCount=0
-18:14:56 INF Generated wiring file name=vlab.generated.yaml
+15:25:35 INF Hedgehog Fabricator version=v0.51.5
+15:25:35 INF Building VLAB wiring diagram fabricMode=spine-leaf
+15:25:35 INF >>> profile=vs
+15:25:35 INF >>> spinesCount=0 fabricLinksCount=0 meshLinksCount=2 numberedLinks=false
+15:25:35 INF >>> eslagLeafGroups=2
+15:25:35 INF >>> orphanLeafsCount=1
+15:25:35 INF >>> eslagServers=2 unbundledServers=1 bundledServers=1 multihomedServers=0
+15:25:35 INF >>> externalBGPCount=0 externalStaticCount=0 externalStaticProxyCount=0
+15:25:35 INF >>> externalEslagConnCount=0 externalOrphanConnCount=0
+15:25:35 INF Generated wiring file name=vlab.generated.yaml
+
 ```
 
 The default topology generated in this case will have 2 ESLAG leaves and 1 orphan leaf. Below is the corresponding diagram:
@@ -352,34 +352,32 @@ Host, and 1 normal host. To launch the lightweight spine-leaf topology use the f
 
     ```console
     ubuntu@vlab:~$ hhfab vlab gen --eslag-leaf-groups=2 --spines-count=1 --bundled-servers=0 --eslag-servers=1 --unbundled-servers=1
-    18:27:19 INF Hedgehog Fabricator version=v0.51.5
-    18:27:19 INF Building VLAB wiring diagram fabricMode=spine-leaf
-    18:27:19 INF >>> profile=vs
-    18:27:19 INF >>> spinesCount=1 fabricLinksCount=2 meshLinksCount=0
-    18:27:19 INF >>> eslagLeafGroups=2
-    18:27:19 INF >>> gateways=1 gatewayUplinks=1 gatewayDriver=kernel
-    18:27:19 INF >>> orphanLeafsCount=0
-    18:27:19 INF >>> eslagServers=1 unbundledServers=1 bundledServers=0 multihomedServers=0
-    18:27:19 INF >>> externalBGPCount=0 externalStaticCount=0 externalStaticProxyCount=0
-    18:27:19 INF >>> externalEslagConnCount=0 externalOrphanConnCount=0
-    18:27:19 INF Generated wiring file name=vlab.generated.yaml
+    14:59:21 INF Hedgehog Fabricator version=v0.51.5
+    14:59:21 INF Building VLAB wiring diagram fabricMode=spine-leaf
+    14:59:21 INF >>> profile=vs
+    14:59:21 INF >>> spinesCount=1 fabricLinksCount=2 meshLinksCount=0 numberedLinks=false
+    14:59:21 INF >>> eslagLeafGroups=2
+    14:59:21 INF >>> orphanLeafsCount=0
+    14:59:21 INF >>> eslagServers=1 unbundledServers=1 bundledServers=0 multihomedServers=0
+    14:59:21 INF >>> externalBGPCount=0 externalStaticCount=0 externalStaticProxyCount=0
+    14:59:21 INF >>> externalEslagConnCount=0 externalOrphanConnCount=0
+    14:59:21 INF Generated wiring file name=vlab.generated.yaml
     ```
 
 === "Cumulus Linux VX"
 
     ```console
     ubuntu@vlab:~$ hhfab vlab gen --sp=cumulus-vx --eslag-leaf-groups=2 --spines-count=1 --bundled-servers=0 --eslag-servers=1 --unbundled-servers=1
-    18:27:19 INF Hedgehog Fabricator version=v0.51.5
-    18:27:19 INF Building VLAB wiring diagram fabricMode=spine-leaf
-    18:27:19 INF >>> profile=vs
-    18:27:19 INF >>> spinesCount=1 fabricLinksCount=2 meshLinksCount=0
-    18:27:19 INF >>> eslagLeafGroups=2
-    18:27:19 INF >>> gateways=1 gatewayUplinks=1 gatewayDriver=kernel
-    18:27:19 INF >>> orphanLeafsCount=0
-    18:27:19 INF >>> eslagServers=1 unbundledServers=1 bundledServers=0 multihomedServers=0
-    18:27:19 INF >>> externalBGPCount=0 externalStaticCount=0 externalStaticProxyCount=0
-    18:27:19 INF >>> externalEslagConnCount=0 externalOrphanConnCount=0
-    18:27:19 INF Generated wiring file name=vlab.generated.yaml
+    15:01:07 INF Hedgehog Fabricator version=v0.51.5
+    15:01:07 INF Building VLAB wiring diagram fabricMode=spine-leaf
+    15:01:07 INF >>> profile=cumulus-vx
+    15:01:07 INF >>> spinesCount=1 fabricLinksCount=2 meshLinksCount=0 numberedLinks=false
+    15:01:07 INF >>> eslagLeafGroups=2
+    15:01:07 INF >>> orphanLeafsCount=0
+    15:01:07 INF >>> eslagServers=1 unbundledServers=1 bundledServers=0 multihomedServers=0
+    15:01:07 INF >>> externalBGPCount=0 externalStaticCount=0 externalStaticProxyCount=0
+    15:01:07 INF >>> externalEslagConnCount=0 externalOrphanConnCount=0
+    15:01:07 INF Generated wiring file name=vlab.generated.yaml
     ```
 
 

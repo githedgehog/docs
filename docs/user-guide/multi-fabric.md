@@ -373,14 +373,14 @@ The same rules apply to it: it can not be an ASN of the External's own fabric, a
 ASN of another fabric or the local ASN of an External in another fabric. Two fabrics using the same local ASN can
 not reach each other through external systems.
 
-## Switch NOS Details on Multi-Domain fabrics
+## Switch NOS Details on Multi-Domain Fabrics
 
-Cumulus Linux names a multi-domain fabric as a multi-plane fabric. In Cumulus Linux version 5.18.2 or greater,
-when both the switch and the host side NIC are from NVIDIA the end user can benefit from Hardware Plane Load Balancing (hwplb).
-The switch side configuration for hwplb involves using a [draft BGP SAFI](https://datatracker.ietf.org/doc/draft-tantsura-idr-unreachability-safi/).
+Cumulus Linux calls a multi-domain fabric a multi-plane fabric. In Cumulus Linux version 5.18.2 or greater,
+when both the switch and the host side NIC are from NVIDIA the end user can benefit from Hardware Plane Load Balancing (HWPLB).
+The switch side configuration for HWPLB involves using a [draft BGP SAFI](https://datatracker.ietf.org/doc/draft-tantsura-idr-unreachability-safi/).
 From the draft,
 
->"   This document defines a new BGP Subsequent Address Family Identifier
+> This document defines a new BGP Subsequent Address Family Identifier
 (SAFI) called "Unreachability Information" that allows the
 propagation of prefix unreachability information through BGP without
 affecting the installation or removal of routes in the Routing
@@ -388,10 +388,10 @@ Information Base (RIB) or Forwarding Information Base (FIB).  This
 mechanism enables network operators to share information about
 unreachable prefixes for monitoring, debugging, and coordination
 purposes while maintaining complete separation from the active
-routing plane."
+routing plane.
 
 The unreachability information is learned and distributed by the switches using BGP, similar to existing SAFIs.
 The information is sent to the host using [LLDP](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-2/Link-Layer-Discovery-Protocol/#bgp-unreachable-prefix-tlv).
-The TLV is named "unreachable-prefix" and is not described in the Cumulus Linux Docs.
+The TLV is named "unreachable-prefix" and its format isn't documented in the Cumulus Linux Docs.
 
-At this time the unreachability SAFI and LLDP-BGP is exclusive to Cumulus Linux version 5.18.2 and greater, and not available on SONiC fabrics.
+At this time the Unreachability SAFI and BGP-LLDP are exclusive to Cumulus Linux version 5.18.2 and greater, and not available on SONiC fabrics.
