@@ -1,6 +1,6 @@
 # VLAB Overview
 
-It's possible to run Hedgehog Fabric in a fully virtual environment using QEMU/KVM and SONiC Virtual Switch (VS). It's
+It's possible to run Hedgehog Fabric in a fully virtual environment using QEMU/KVM and SONiC Virtual Switch (VS) or Cumulus Linux VX. It's
 a great way to try out Fabric and learn about its look and feel, API, and capabilities. It's not suitable for any
 data plane or performance testing, or for production use.
 

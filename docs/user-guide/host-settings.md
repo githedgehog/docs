@@ -21,7 +21,7 @@ LACP (IEEE 802.3ad).
 
 The supported server-side setting for bonding is `802.3ad`, with hashing policy
 `layer2` or `layer2+3`. `layer2+3` transmit hashing is the recommended
-setting for the overwhelming majority of scenarios. 
+setting for the overwhelming majority of scenarios.
 To configure this in Linux:
 
 ``` bash
@@ -34,7 +34,7 @@ The `miimon 100` indicates that the bonding driver will use `miimon` to
 determine if the link is `up`, and it will poll every 50 milliseconds.
 
 `layer2` or `layer2+3` is the hashing mode, which controls the input into the
-hash function. See the [kernel bonding driver][bonding] documentation for 
+hash function. See the [kernel bonding driver][bonding] documentation for
 additional details.
 
 After the bond has been created, it can receive a DHCP address or be
@@ -60,7 +60,7 @@ The Open Network Fabric is capable of emitting tagged and untagged traffic. The
 setting to change whether traffic is tagged or untagged is on the
 [VPCAttahcment](vpcs.md#vpcattachment), specifically the `nativeVLAN` field.
 The default value of this field is `false`, meaning the fabric will emit tagged
-traffic. If a port emits tagged traffic, it means that the Linux host must handle 
+traffic. If a port emits tagged traffic, it means that the Linux host must handle
 the tag. This is accomplished by creating a link layer interface on the host for the tag:
 
 ```bash
@@ -68,7 +68,7 @@ sudo ip link add link enp2s1 name enp2s1.1001 type vlan id 1001
 ```
 The name `enp2s1.1001` is by convention; it can be customized. The `vlan` in
 this example is `1001` and was created when the subnet was created inside the
-[VPC](vpcs.md#vpc). 
+[VPC](vpcs.md#vpc).
 
 When the `nativeVLAN` field is `true`, the switch will remove the 802.1q tag
 from the packet as it exits the switch. When a Linux server is attached to this
@@ -390,24 +390,45 @@ Some [network
 architectures](https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/networking-physical-topologies.html#multi-plane-topology-approach)
 employ a [multi-domain](multi-fabric.md) fabric with servers that have
 a network card with a single cage. In this case the NIC should be split into
-two physical functions (PF). NIC vendors have different CLI utilities to manage
-this on their cards. 
+the same number of physical functions (PF) as there are planes. NIC vendors have different CLI utilities to manage
+this on their cards.
 
 NVIDIA / Mellanox use the [mlxconfig
 utility](https://networking-docs.nvidia.com/mftswum/4221526lts/mlxconfig-changing-device-configuration-tool). To see the
-capabilities of the card use the `mlxconfig -d <device> show_confs` command. 
-Look for the `NUM_OF_PF`,`NUM_OF_PLANES`, and `MODULE_SPLIT_M0` in your cards
-capabilities. Each card has different capabilities, the
+capabilities of the card use the `mlxconfig -d <device> show_confs` command.
+Look for the `NUM_OF_PF`, `NUM_OF_PLANES`, and `MODULE_SPLIT_M0` settings in your card's
+capabilities. Each card has different capabilities. The ConnectX-8
 [documentation](https://networking-docs.nvidia.com/connectx8hw/port-configurations) for the
 Cx-8 tells you the values to set based on the architecture of the network.
 
 Intel uses the
 [devlink](https://www.intel.com/content/www/us/en/content-details/864895/using-devlink-for-intel-ethernet-management-and-debugging-user-guide.html)
 CLI utility. Broadcom uses the
-[niccli](https://techdocs.broadcom.com/us/en/storage-and-ethernet-connectivity/ethernet-nic-controllers/bcm957xxx/adapters/ethernet-network-adapter-utilities/nic-cli-configuration-utility.html) utility. 
+[niccli](https://techdocs.broadcom.com/us/en/storage-and-ethernet-connectivity/ethernet-nic-controllers/bcm957xxx/adapters/ethernet-network-adapter-utilities/nic-cli-configuration-utility.html) utility.
 
 
 Depending on the transceivers involved there may need to be multiple MPO fibers going to
 the transceiver or a breakout cable of some kind.
 
 Often the system needs a reboot or a cold boot for changes to be applied.
+
+## Plane Load Balancing
+
+Hosts connecting to multiple planes in a multi-domain architecture must split each NIC into as many ports as there are planes.
+For example, in a dual-plane architecture, a NIC is split in two, with one half connected to each plane.
+When both the NIC and the switch are Spectrum-X Ethernet from NVIDIA,
+the NIC should be configured for Hardware Plane Load Balancing (HWPLB). If only the NIC is Spectrum-X Ethernet (for example ConnectX-8 or ConnectX-9),
+then Software Plane Load Balancing (SWPLB) should be used. For the switch-side of HWPLB see [Switch NOS Details on Multi-Domain Fabrics](multi-fabric.md#switch-nos-details-on-multi-domain-fabrics).
+NVIDIA publishes a [validated solution stack](https://networking-docs.nvidia.com/software/spectrumx-solution-stack#nvidiatab-b300)
+that lists compatible versions. The NVIDIA links below are pinned to v2.4.0 LTS versions of the validated solution stack.
+
+### Host-Side HWPLB
+
+When the switches run Cumulus Linux and the hosts use ConnectX-8 or ConnectX-9 NICs, HWPLB lets the NIC receive [EVPN unreachability information](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/EVPN-Enhancements/#evpn-unreachability-in-disjoined-planes).
+The switch exchanges unreachable prefixes using the "Unreachability SAFI" and the host learns of the unreachable routes via [BGP-LLDP](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-3/Border-Gateway-Protocol-BGP/Optional-BGP-Configuration/#bgp-lldp-unreachability-in-disjoined-planes).
+NVIDIA has a [Kubernetes Network Operator](https://docs.nvidia.com/networking/display/kubernetes26100/spectrum-x/spectrum-x.html#how-spectrum-x-works-on-kubernetes) that helps configure the hosts.
+
+### Host-Side SWPLB
+
+If the host is using ConnectX NICs and the switches are not NVIDIA, use SWPLB. Install the
+[Spectrum-X NCCL Plugin](https://networking-docs.nvidia.com/hpcxum/2.52/spectrum-x-nccl-plugin) and [HPC-X](https://developer.nvidia.com/networking/hpc-x) on the host.
