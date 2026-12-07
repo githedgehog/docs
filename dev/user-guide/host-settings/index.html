@@ -931,6 +931,39 @@ You're not viewing the latest version.
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#plane-load-balancing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Plane Load Balancing
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Plane Load Balancing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#host-side-hwplb" class="md-nav__link">
+    <span class="md-ellipsis">
+      Host-Side HWPLB
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#host-side-swplb" class="md-nav__link">
+    <span class="md-ellipsis">
+      Host-Side SWPLB
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1999,6 +2032,39 @@ You're not viewing the latest version.
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#plane-load-balancing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Plane Load Balancing
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Plane Load Balancing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#host-side-hwplb" class="md-nav__link">
+    <span class="md-ellipsis">
+      Host-Side HWPLB
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#host-side-swplb" class="md-nav__link">
+    <span class="md-ellipsis">
+      Host-Side SWPLB
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2037,7 +2103,7 @@ LACP (IEEE 802.3ad).</p>
 <h3 id="server-settings">Server Settings</h3>
 <p>The supported server-side setting for bonding is <code>802.3ad</code>, with hashing policy
 <code>layer2</code> or <code>layer2+3</code>. <code>layer2+3</code> transmit hashing is the recommended
-setting for the overwhelming majority of scenarios. 
+setting for the overwhelming majority of scenarios.
 To configure this in Linux:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span><span class="nv">$bond_name</span><span class="w"> </span><span class="nb">type</span><span class="w"> </span>bond<span class="w"> </span>miimon<span class="w"> </span><span class="m">50</span><span class="w"> </span>mode<span class="w"> </span><span class="m">802</span>.3ad<span class="w"> </span>layer2+3
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="nv">$slave1_name</span><span class="w"> </span>master<span class="w"> </span><span class="nv">$bond_name</span>
@@ -2046,7 +2112,7 @@ To configure this in Linux:</p>
 <p>The <code>miimon 100</code> indicates that the bonding driver will use <code>miimon</code> to
 determine if the link is <code>up</code>, and it will poll every 50 milliseconds.</p>
 <p><code>layer2</code> or <code>layer2+3</code> is the hashing mode, which controls the input into the
-hash function. See the <a href="https://www.kernel.org/doc/html/latest/networking/bonding.html">kernel bonding driver</a> documentation for 
+hash function. See the <a href="https://www.kernel.org/doc/html/latest/networking/bonding.html">kernel bonding driver</a> documentation for
 additional details.</p>
 <p>After the bond has been created, it can receive a <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> address or be
 statically assigned, for example:</p>
@@ -2063,13 +2129,13 @@ has the VLAN header removed as it exits the switch.</p>
 setting to change whether traffic is tagged or untagged is on the
 <a href="../vpcs/#vpcattachment">VPCAttahcment</a>, specifically the <code>nativeVLAN</code> field.
 The default value of this field is <code>false</code>, meaning the fabric will emit tagged
-traffic. If a port emits tagged traffic, it means that the Linux host must handle 
+traffic. If a port emits tagged traffic, it means that the Linux host must handle
 the tag. This is accomplished by creating a link layer interface on the host for the tag:</p>
 <p><div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>link<span class="w"> </span>enp2s1<span class="w"> </span>name<span class="w"> </span>enp2s1.1001<span class="w"> </span><span class="nb">type</span><span class="w"> </span>vlan<span class="w"> </span>id<span class="w"> </span><span class="m">1001</span>
 </span></code></pre></div>
 The name <code>enp2s1.1001</code> is by convention; it can be customized. The <code>vlan</code> in
 this example is <code>1001</code> and was created when the subnet was created inside the
-<a href="../vpcs/#vpc"><abbr title="Virtual Private Cloud, similar to the public cloud VPC it provides an isolated private network for the resources with support for multiple subnets each with user-provided VLANs and on-demand DHCP">VPC</abbr></a>. </p>
+<a href="../vpcs/#vpc"><abbr title="Virtual Private Cloud, similar to the public cloud VPC it provides an isolated private network for the resources with support for multiple subnets each with user-provided VLANs and on-demand DHCP">VPC</abbr></a>.</p>
 <p>When the <code>nativeVLAN</code> field is <code>true</code>, the switch will remove the 802.1q tag
 from the packet as it exits the switch. When a Linux server is attached to this
 port, there is no need to create an additional link layer device.</p>
@@ -2357,22 +2423,36 @@ learned in the <abbr title="Virtual Private Cloud, similar to the public cloud V
 architectures</a>
 employ a <a href="../multi-fabric/">multi-domain</a> fabric with servers that have
 a network card with a single cage. In this case the NIC should be split into
-two physical functions (PF). NIC vendors have different CLI utilities to manage
-this on their cards. </p>
+the same number of physical functions (PF) as there are planes. NIC vendors have different CLI utilities to manage
+this on their cards.</p>
 <p>NVIDIA / Mellanox use the <a href="https://networking-docs.nvidia.com/mftswum/4221526lts/mlxconfig-changing-device-configuration-tool">mlxconfig
 utility</a>. To see the
-capabilities of the card use the <code>mlxconfig -d &lt;device&gt; show_confs</code> command. 
-Look for the <code>NUM_OF_PF</code>,<code>NUM_OF_PLANES</code>, and <code>MODULE_SPLIT_M0</code> in your cards
-capabilities. Each card has different capabilities, the
-<a href="https://networking-docs.nvidia.com/connectx8hw/port-configurations">documentation</a> for the
+capabilities of the card use the <code>mlxconfig -d &lt;device&gt; show_confs</code> command.
+Look for the <code>NUM_OF_PF</code>, <code>NUM_OF_PLANES</code>, and <code>MODULE_SPLIT_M0</code> settings in your card's
+capabilities. Each card has different capabilities. The <a href="https://networking-docs.nvidia.com/connectx8hw/port-configurations">ConnectX-8 documentation</a> for the
 Cx-8 tells you the values to set based on the architecture of the network.</p>
 <p>Intel uses the
 <a href="https://www.intel.com/content/www/us/en/content-details/864895/using-devlink-for-intel-ethernet-management-and-debugging-user-guide.html">devlink</a>
 CLI utility. Broadcom uses the
-<a href="https://techdocs.broadcom.com/us/en/storage-and-ethernet-connectivity/ethernet-nic-controllers/bcm957xxx/adapters/ethernet-network-adapter-utilities/nic-cli-configuration-utility.html">niccli</a> utility. </p>
+<a href="https://techdocs.broadcom.com/us/en/storage-and-ethernet-connectivity/ethernet-nic-controllers/bcm957xxx/adapters/ethernet-network-adapter-utilities/nic-cli-configuration-utility.html">niccli</a> utility.</p>
 <p>Depending on the transceivers involved there may need to be multiple MPO fibers going to
 the transceiver or a breakout cable of some kind.</p>
 <p>Often the system needs a reboot or a cold boot for changes to be applied.</p>
+<h2 id="plane-load-balancing">Plane Load Balancing</h2>
+<p>Hosts connecting to multiple planes in a multi-domain architecture must split each NIC into as many ports as there are planes.
+For example, in a dual-plane architecture, a NIC is split in two, with one half connected to each plane.
+When both the NIC and the switch are Spectrum-X Ethernet from NVIDIA,
+the NIC should be configured for Hardware Plane Load Balancing (<abbr title="Hardware Plane Load Balancing">HWPLB</abbr>). If only the NIC is Spectrum-X Ethernet (for example ConnectX-8 or ConnectX-9),
+then Software Plane Load Balancing (<abbr title="Software Plane Load Balancing">SWPLB</abbr>) should be used. For the switch-side of <abbr title="Hardware Plane Load Balancing">HWPLB</abbr> see <a href="../multi-fabric/#switch-nos-details-on-multi-domain-fabrics">Switch NOS Details on Multi-Domain Fabrics</a>.
+NVIDIA publishes a <a href="https://networking-docs.nvidia.com/software/spectrumx-solution-stack#nvidiatab-b300">validated solution stack</a>
+that lists compatible versions. The NVIDIA links below are pinned to v2.4.0 LTS versions of the validated solution stack.</p>
+<h3 id="host-side-hwplb">Host-Side <abbr title="Hardware Plane Load Balancing">HWPLB</abbr></h3>
+<p>When the switches run Cumulus Linux and the hosts use ConnectX-8 or ConnectX-9 NICs, <abbr title="Hardware Plane Load Balancing">HWPLB</abbr> lets the NIC receive <a href="https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Network-Virtualization/Ethernet-Virtual-Private-Network-EVPN/EVPN-Enhancements/#evpn-unreachability-in-disjoined-planes">EVPN unreachability information</a>.
+The switch exchanges unreachable prefixes using the "Unreachability <abbr title="Subsequent Address Family Identifier">SAFI</abbr>" and the host learns of the unreachable routes via <a href="https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-3/Border-Gateway-Protocol-BGP/Optional-BGP-Configuration/#bgp-lldp-unreachability-in-disjoined-planes"><abbr title="Border Gateway Protocol">BGP</abbr>-LLDP</a>.
+NVIDIA has a <a href="https://docs.nvidia.com/networking/display/kubernetes26100/spectrum-x/spectrum-x.html#how-spectrum-x-works-on-kubernetes">Kubernetes Network Operator</a> that helps configure the hosts.</p>
+<h3 id="host-side-swplb">Host-Side <abbr title="Software Plane Load Balancing">SWPLB</abbr></h3>
+<p>If the host is using ConnectX NICs and the switches are not NVIDIA, use <abbr title="Software Plane Load Balancing">SWPLB</abbr>. Install the
+<a href="https://networking-docs.nvidia.com/hpcxum/2.52/spectrum-x-nccl-plugin">Spectrum-X NCCL Plugin</a> and <a href="https://developer.nvidia.com/networking/hpc-x">HPC-X</a> on the host.</p>
 
 
 
@@ -2395,7 +2475,7 @@ the transceiver or a breakout cable of some kind.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">October 26, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 7, 2026</span>
   </span>
 
     

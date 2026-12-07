@@ -2507,7 +2507,7 @@ Additionally, if using the <abbr title="Border Gateway Protocol">BGP</abbr> spea
 </ul>
 <p>All other filtering and processing of L3 Routed Fabric traffic should be done on the Edge Devices.</p>
 <h3 id="control-plane">Control Plane</h3>
-<p>For <abbr title="Border Gateway Protocol">BGP</abbr> externals, the Hedgehog Fabric shares <abbr title="Virtual Private Cloud, similar to the public cloud VPC it provides an isolated private network for the resources with support for multiple subnets each with user-provided VLANs and on-demand DHCP">VPC</abbr> routes with Edge Devices via <abbr title="Border Gateway Protocol">BGP</abbr>; peering is done over VLAN in IPv4 Unicast AFI/SAFI.</p>
+<p>For <abbr title="Border Gateway Protocol">BGP</abbr> externals, the Hedgehog Fabric shares <abbr title="Virtual Private Cloud, similar to the public cloud VPC it provides an isolated private network for the resources with support for multiple subnets each with user-provided VLANs and on-demand DHCP">VPC</abbr> routes with Edge Devices via <abbr title="Border Gateway Protocol">BGP</abbr>; peering is done over VLAN in IPv4 Unicast AFI/<abbr title="Subsequent Address Family Identifier">SAFI</abbr>.</p>
 <p>For static externals, static routes for the listed prefixes are installed in a VRF associated with the external
 in the Border Leaf. These routes can be exposed to VPCs either via route leaking on the Border Leaf itself or
 via the Hedgehog Gateway, which adds support for more advanced features such as source <abbr title="Network Address Translation">NAT</abbr>. When using the Gateway,
