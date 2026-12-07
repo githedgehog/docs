@@ -11,7 +11,7 @@ The `--gws=2` flag enables the gateway and adds two of them. This command suppor
 several customization options that are listed in the output of `hhfab init --help`.
 VLAB can run Broadcom SONiC and Cumulus Linux VX. The version of Cumulus Linux
 VX is older than the validated versions for Spectrum-X.
-Cumulus Linux VX is no longer distributed. Users are encouraged to use [dsx-air](https://dsx-air.nvidia.com/login)
+Users are encouraged to use [dsx-air](https://dsx-air.nvidia.com/login)
 for the latest version of Cumulus Linux.
 
 

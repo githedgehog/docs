@@ -397,8 +397,7 @@ NVIDIA / Mellanox use the [mlxconfig
 utility](https://networking-docs.nvidia.com/mftswum/4221526lts/mlxconfig-changing-device-configuration-tool). To see the
 capabilities of the card use the `mlxconfig -d <device> show_confs` command.
 Look for the `NUM_OF_PF`, `NUM_OF_PLANES`, and `MODULE_SPLIT_M0` settings in your card's
-capabilities. Each card has different capabilities. The ConnectX-8
-[documentation](https://networking-docs.nvidia.com/connectx8hw/port-configurations) for the
+capabilities. Each card has different capabilities. The [ConnectX-8 documentation](https://networking-docs.nvidia.com/connectx8hw/port-configurations) for the
 Cx-8 tells you the values to set based on the architecture of the network.
 
 Intel uses the

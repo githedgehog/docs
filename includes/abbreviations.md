@@ -24,3 +24,5 @@
 *[ACL]: Access Control List
 *[ECN]: Explicit Congestion Notification
 *[SAFI]: Subsequent Address Family Identifier
+*[HWPLB]: Hardware Plane Load Balancing
+*[SWPLB]: Software Plane Load Balancing
