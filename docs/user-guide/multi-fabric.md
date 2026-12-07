@@ -372,3 +372,25 @@ An External can present a single [local ASN](external.md#local-asn) to the exter
 The same rules apply to it: it can not be an ASN of the External's own fabric, and it produces a warning if it is an
 ASN of another fabric or the local ASN of an External in another fabric. Two fabrics using the same local ASN can
 not reach each other through external systems.
+
+## Switch NOS Details on Multi-Domain Fabrics
+
+Cumulus Linux calls a multi-domain fabric a multi-plane fabric. Hardware Plane Load Balancing (HWPLB) requires Cumulus Linux version 5.18.2 or later, and host-side NICs from NVIDIA.
+The switch-side configuration for HWPLB involves using a [draft BGP SAFI](https://datatracker.ietf.org/doc/draft-tantsura-idr-unreachability-safi/).
+From the draft,
+
+> This document defines a new BGP Subsequent Address Family Identifier
+(SAFI) called "Unreachability Information" that allows the
+propagation of prefix unreachability information through BGP without
+affecting the installation or removal of routes in the Routing
+Information Base (RIB) or Forwarding Information Base (FIB).  This
+mechanism enables network operators to share information about
+unreachable prefixes for monitoring, debugging, and coordination
+purposes while maintaining complete separation from the active
+routing plane.
+
+Switches exchange unreachability information over BGP, like existing SAFIs.
+The information is sent to the host using [LLDP](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-2/Link-Layer-Discovery-Protocol/#bgp-unreachable-prefix-tlv).
+The Type-Length-Value (TLV) is named "unreachable-prefix" and its format isn't documented in the Cumulus Linux documentation.
+
+At this time the Unreachability SAFI and BGP-LLDP are exclusive to Cumulus Linux version 5.18.2 or later, and are not available on SONiC fabrics.
