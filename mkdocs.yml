@@ -1,6 +1,6 @@
 site_name: Open Network Fabric
 site_url: https://docs.hedgehog.cloud/
-site_description: Hedgehog Open Network Fabric Documentation
+site_description: Kubernetes-native, multi-tenant data center BGP EVPN/VXLAN fabric for SONiC and NVIDIA Cumulus Linux switches, with AI/multi-plane support
 site_author: Hedgehog Authors
 copyright:
   Copyright &copy; 2026 Hedgehog
