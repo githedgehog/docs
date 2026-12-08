@@ -13,6 +13,7 @@
 *[RDMA]: Remote Direct Memory Access
 *[ECMP]: Equal-cost Multi-path Routing
 *[QPN]: Queue Pair Number
+*[PFC]: Priority Flow Control
 *[VXLAN]: Virtual Extensible LAN, a tunneling protocol that enables network virtualization
 *[L2VNI]: Layer 2 virtual network identifier, part of VXLAN
 *[L3VNI]: Layer 3 virtual network identifier, part of VXLAN
@@ -26,3 +27,4 @@
 *[SAFI]: Subsequent Address Family Identifier
 *[HWPLB]: Hardware Plane Load Balancing
 *[SWPLB]: Software Plane Load Balancing
+*[NOS]: Network Operating System
