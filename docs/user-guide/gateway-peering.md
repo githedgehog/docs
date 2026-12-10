@@ -106,25 +106,45 @@ masquerade and port-forwarding.
 ### Flow Table
 
 The gateway maintains a **flow table** to track active connections for stateful
-NAT (masquerade or port-forwarding). Each unique connection (identified by its
-source/destination IPs, ports, and protocol) creates an entry in the flow
-table. This entry records the NAT translation to apply and the connection's
-idle timer.
+NAT (masquerade or port-forwarding). Each communication (identified by its
+source/destination IPs, ports, and protocol) creates an entry in the flow table,
+for each direction. Such entries record the NAT translations to apply on the packets
+and the flows' idle timeout: the period of inactivity after which the entries will be
+expired. When a flow entry expires, it gets removed from the flow table, meaning that
+subsequent packets will be treated as a new flow.
 
-Flow entries expire after a configurable period of inactivity. Set the idle timeout per
-peering via the `idleTimeout` field in the NAT configuration; see
-[Masquerade](#masquerade-stateful-source-nat) and
-[Port-Forwarding](#port-forwarding-stateful-destination-nat) for usage. If `idleTimeout`
-is omitted, a built-in default applies — set it explicitly when the timeout matters for
-your workload. When a flow expires, its entry is removed and subsequent packets for that
-connection are treated as a new flow.
+The idle timeout can be configured per expose via the `idleTimeout` field in the NAT
+configuration; see [Masquerade](#masquerade-stateful-source-nat) and
+[Port-Forwarding](#port-forwarding-stateful-destination-nat) for usage. The idle timeout
+must be a whole number of seconds, between **1 second** and slightly above **18 hours**.
+
+If `idleTimeout` is omitted, a built-in default applies — set it explicitly when the timeout
+matters for your workload. If so, bear in mind that: 1) too large of an idle timeout can cause
+flow entries to be unnecessarily kept after flows terminate (e.g. stateless UDP flows), which
+may waste gateway resources like available ports for masquerading and 2) too small of an
+idle timeout can prematurely expire flows and possibly break connections.
+
+???+ info "Idle timeout details"
+    The configured idle timeouts apply once flows have had "enough" activity. For instance,
+    for TCP flows, they apply once flows have reached the established state. With UDP flows,
+    the idle timeout is honored once the flow has shown bidirectional communications.
+    Before that, internal (non-configurable) timers govern flow entry lifetimes.
+    Also, short-lived flows like UDP DNS queries are expired sooner, so are TCP connections
+    that finalize or get reset. The following table shows the default idle timeouts.
+
+    | NAT mode           | idle timeouts defaults              |
+    | ------------------ | ----------------------------------- |
+    | `Port-forwarding`  |  30 minutes (TCP), 30 seconds (UDP) |
+    | `Masquerade`       |  2 minutes                          |
+
 
 !!! tip
-    Use TCP keepalives or application-layer keepalives for long-lived connections through
-    stateful NAT. This prevents the flow entry from expiring due to inactivity during
-    idle periods.
+    For potentially long-lived TCP connections that sparsely send traffic (e.g. SSH), it is
+    recommended to use TCP keepalives or application-level keepalives (SSH) to prevent the
+    flow entries for those flows from prematurely expiring.
 
-The flow table is maintained by the gateway node. Refer to section
+
+The flow table is maintained by the gateway. Refer to section
 [Stateful Processing](gateway.md#stateful-processing) for guidance about
 configuring the flow table capacity, and considerations about gateway
 fail-over.
@@ -227,14 +247,7 @@ a range should be specified with the lower and higher bounds (inclusive) separat
 Spaces are not allowed within the string for ports or port ranges. For example, both `"245"` and
 `"435-512"` are valid entries, while `"340-237"`, `340` (with no quotes), `"2,3"`, or `"122 - 234"` are not.
 
-!!! warning
-    Port-Forwarding tracks the state of TCP flows. It is recommended to use TCP keepalives
-    or application-layer keepalives to avoid flows from expiring due to inactivity, which
-    would cause subsequent packets from those flows to be dropped.
 
-    The default timeout for TCP is 30 minutes, starting from the time the flow reaches the
-    established state. For UDP, it is 30 seconds, starting from when there's bidirectional
-    communication; since UDP is stateless, this is less problematic.
 
 ## Gateway Peering for External Connections
 
