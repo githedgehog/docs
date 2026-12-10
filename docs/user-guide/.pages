@@ -17,4 +17,5 @@ nav:
     - gateway-acls.md
     - gateway-add.md
     - gateway-failover.md
+    - gateway-rate-limiting.md
   - ...
