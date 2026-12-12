@@ -16,7 +16,7 @@ of the Prometheus and Loki servers.
 
 Telemetry can be enabled after installation of the fabric. There are two YAML
 objects that control the telemetry configuration. The first YAML object
-configures the credentials and  URL for the collectors. The second configures
+configures the credentials and URL for the collectors. The second configures
 which metrics are sent via Grafana Alloy.
 
 ## Grafana Cloud Configuration
@@ -56,7 +56,7 @@ spec:
             basicAuth:
               password: "insert_password_or_token_here"
               username: "1234567"
-            labels: 
+            labels:
               some: label # (3)!
             url: https://[your-loki-server].grafana.net/loki/api/v1/push
         prometheus:
@@ -184,6 +184,5 @@ For convenience [here is the JSON](./boards/grafana_alarm.json) used to
 configure this alarm. Values that should be changed to match your environment
 contain the string "Hedgehog".
 
-Grafana has a [learning
-journey](https://grafana.com/docs/learning-journeys/logs-alert-creation/) to
-assist users in creating and configuring alerts.
+Grafana documents how to create alerts from Loki logs in
+[Loki alerting](https://grafana.com/docs/grafana/latest/datasources/loki/alerting/).

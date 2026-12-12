@@ -59,7 +59,7 @@ nav:
   - contribute
 ```
 
-Where you can add pages by file name like `index.md` and page title will be taked from the file (first line with `#`). Additionally, you can reference the whole directory to created nested section in navigation. You can also add custom titles by using `: ` separator like `Wiring Diagram: wiring` where `Wiring Diagram` is a title and `wiring` is a file/directory name.
+Where you can add pages by file name like `index.md` and page title will be taken from the file (first line with `#`). Additionally, you can reference the whole directory to created nested section in navigation. You can also add custom titles by using `: ` separator like `Wiring Diagram: wiring` where `Wiring Diagram` is a title and `wiring` is a file/directory name.
 
 More details in the [MkDocs Pages plugin](https://github.com/lukasgeiter/mkdocs-awesome-pages-plugin).
 
@@ -182,7 +182,7 @@ You can use Tabs to better organize content.
 
 ### Diagrams
 
-You can directly include Mermaid diagrams in your Markdown files. Details can be found [here](https://mermaid.js.org/config/Tutorials.html).
+You can directly include Mermaid diagrams in your Markdown files. Details can be found [here](https://mermaid.js.org/ecosystem/tutorials.html).
 
 ``` mermaid
 graph LR

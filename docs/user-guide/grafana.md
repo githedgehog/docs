@@ -11,23 +11,23 @@ List of common variables used in Hedgehog Grafana dashboards
 - **vrf** (Label: VRF): `label_values(vrf)` - VRF name (Multi-value)
 - **neighbor** (Label: Neighbor): `label_values(neighbor)` - BGP Neighbor IP address(Multi-value)
 - **interface** (Label: Interface): `label_values(interface)` - Switch Interface name as defined in wiring (Multi-value)
-- **file** (Label: File): `label_valuse(filename)` - Name of Logs file to inspect (Loki)
+- **file** (Label: File): `label_values(filename)` - Name of Logs file to inspect (Loki)
 - **datasource** (Label: Data Source)" `prometheus` - Data source for dashboard
   queries, alternatively `loki` for logging.
 
 ## Switch Critical Resources
 
-![Screenshot of grafana dashboard displaying availability of critical resources of the ASIC.](./boards/ASIC-Critical-Resources-stats.png) 
+![Screenshot of grafana dashboard displaying availability of critical resources of the ASIC.](./boards/ASIC-Critical-Resources-stats.png)
 
 
-This table reports usage and capacity of ASIC's programmable resources 
+This table reports usage and capacity of ASIC's programmable resources
 such as:
 
 - Access control lists
 - IPv4 Routes
 - IPv4 Nexthops
 - IPv4 Neighbors
-- IP Multicast  Entries
+- IP Multicast Entries
 - MAC Forwarding Database
 
 [Critical Resource Stats Dashboard](https://grafana.com/grafana/dashboards/24413-hedgehog-switch-critical-resources/)
@@ -39,9 +39,9 @@ Dashboard ID:
 
 ## Fabric
 
-![Screenshot of grafana dashboard displaying line graphs with BGP stats.](./boards/BGP-Fabric-stats.png) 
+![Screenshot of grafana dashboard displaying line graphs with BGP stats.](./boards/BGP-Fabric-stats.png)
 
-Fabric underlay and external peering monitoring. Including reporing for:
+Fabric underlay and external peering monitoring. Including reporting for:
 
 - BGP Neighbors
 - BGP Session state
@@ -58,7 +58,7 @@ Dashboard ID:
 
 ## Interfaces
 
-![Screenshot of grafana dashboard showing switch interface counters.](./boards/Interfaces-stats.png) 
+![Screenshot of grafana dashboard showing switch interface counters.](./boards/Interfaces-stats.png)
 
 
 Switch interfaces monitoring visualization that includes:
@@ -98,7 +98,7 @@ Dashboard ID:
 
 ## Platform
 
-![Screenshot of grafana dashboard with temperature gauges.](./boards/Platform-stats.png) 
+![Screenshot of grafana dashboard with temperature gauges.](./boards/Platform-stats.png)
 
 
 Information from PSU, temperature sensors and fan trays:
@@ -133,7 +133,7 @@ Dashboard ID:
 
 ## Node Exporter
 
-![Screenshot of grafana standard grafana node exporter dashboard](./boards/NodeFull.png) 
+![Screenshot of grafana standard grafana node exporter dashboard](./boards/NodeFull.png)
 
 [Grafana Node Exporter Full](https://grafana.com/grafana/dashboards/1860-node-exporter-full/) is an opensource Grafana board that provide
 visualizations for monitoring Linux nodes. In particular case Node Exporter is used to track SONiC OS own stats such as

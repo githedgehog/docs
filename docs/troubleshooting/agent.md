@@ -62,11 +62,11 @@ reapply the configuration on a regular interval during normal operation.
 
 #### Restoring Agent State
 
-In some cases, the Switch Agent may become unable to apply  configuration
+In some cases, the Switch Agent may become unable to apply configuration
 changes. If the agent continues to log the same configuration diff for longer
-than five minutes, it can be considered stuck. Before attempting these steps 
-reach out to Hedgehog as this is likely a bug. If an agent is stuck, the 
-configuration can be generated on the control node using `kubectl`, then manually 
+than five minutes, it can be considered stuck. Before attempting these steps
+reach out to Hedgehog as this is likely a bug. If an agent is stuck, the
+configuration can be generated on the control node using `kubectl`, then manually
 moved to the switch. The example below uses the name of a switch for illustrative purposes.
 
 1. on control node: `kubectl get -o yaml agents/switch-name > agent-config.yaml`
@@ -100,11 +100,11 @@ kubectl -n fab logs deployment/ntp
 Confirm that the switches are using the control node as their NTP source:
 
 ```console
-admin@leaf-01:~$ show ntp 
+admin@leaf-01:~$ show ntp
      remote           refid      st t when poll reach   delay   offset  jitter
 ==============================================================================
 *172.30.0.1      216.239.35.0     2 u  339 1024  377    1.365   +0.276   0.300
-synchronised to NTP server (172.30.0.1) at stratum 3 
+synchronised to NTP server (172.30.0.1) at stratum 3
    time correct to within 31 ms
    polling server every 1024 s
 ```
@@ -125,7 +125,7 @@ has passed since the last configuration was applied.
 ## RoCE, ECMPQPN
 
 The `RoCE` column indicates if the user has declared that the switch should be
-in RoCE mode. To change into RoCE mode the switch requires a reboot. The 
+in RoCE mode. To change into RoCE mode the switch requires a reboot. The
 `CURROCE` column indicates `true` if the
 switch is in RoCE mode. The `ECMPQPN` column indicates if the user has declared
 that the switch should have configured ECMP QPN.

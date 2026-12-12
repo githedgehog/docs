@@ -58,7 +58,7 @@ has the VLAN header removed as it exits the switch.
 
 The Open Network Fabric is capable of emitting tagged and untagged traffic. The
 setting to change whether traffic is tagged or untagged is on the
-[VPCAttahcment](vpcs.md#vpcattachment), specifically the `nativeVLAN` field.
+[VPCAttachment](vpcs.md#vpcattachment), specifically the `nativeVLAN` field.
 The default value of this field is `false`, meaning the fabric will emit tagged
 traffic. If a port emits tagged traffic, it means that the Linux host must handle
 the tag. This is accomplished by creating a link layer interface on the host for the tag:
@@ -78,7 +78,7 @@ port, there is no need to create an additional link layer device.
 
 At times, it is desirable to configure a single port that emits more than one
 VLAN tag, which is called VLAN trunking. To create a trunk port, attach the VPC
-subnet to the  desired port, multiple VPC subnets can be connected to a single
+subnet to the desired port, multiple VPC subnets can be connected to a single
 connection object:
 
 ```bash
