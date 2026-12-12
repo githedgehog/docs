@@ -64,7 +64,6 @@ _Appears in:_
 | `controlAlloy` _[ComponentStatus](#componentstatus)_ |  |  |  |
 | `gatewayAlloy` _[ComponentStatus](#componentstatus)_ |  |  |  |
 | `gatewayDataplane` _object (keys:string, values:[ComponentStatus](#componentstatus))_ |  |  |  |
-| `gatewayFRR` _object (keys:string, values:[ComponentStatus](#componentstatus))_ |  |  |  |
 
 
 #### ControlConfig
@@ -130,7 +129,7 @@ _Appears in:_
 | --- | --- | --- | --- |
 | `apiVersion` _string_ | `fabricator.githedgehog.com/v1beta1` | | |
 | `kind` _string_ | `ControlNode` | | |
-| `metadata` _[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta)_ | Refer to Kubernetes API documentation for fields of `metadata`. |  |  |
+| `metadata` _[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta)_ | Refer to Kubernetes API documentation for fields of `metadata`. |  |  |
 | `spec` _[ControlNodeSpec](#controlnodespec)_ |  |  |  |
 | `status` _[ControlNodeStatus](#controlnodestatus)_ |  |  |  |
 
@@ -306,7 +305,7 @@ FabNode is the Schema for the nodes API.
 | --- | --- | --- | --- |
 | `apiVersion` _string_ | `fabricator.githedgehog.com/v1beta1` | | |
 | `kind` _string_ | `FabNode` | | |
-| `metadata` _[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta)_ | Refer to Kubernetes API documentation for fields of `metadata`. |  |  |
+| `metadata` _[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta)_ | Refer to Kubernetes API documentation for fields of `metadata`. |  |  |
 | `spec` _[FabNodeSpec](#fabnodespec)_ |  |  |  |
 | `status` _[FabNodeStatus](#fabnodestatus)_ |  |  |  |
 
@@ -391,30 +390,29 @@ _Appears in:_
 | `mode` _FabricMode_ |  |  |  |
 | `managementDHCPStart` _Addr_ |  |  |  |
 | `managementDHCPEnd` _Addr_ |  |  |  |
-| `spineASN` _integer_ |  |  |  |
-| `leafASNStart` _integer_ |  |  |  |
-| `leafASNEnd` _integer_ |  |  |  |
+| `spineASN` _integer_ | Deprecated: ignored, the Fabric object has it, kept so configs exported by 26.05 can be imported |  | Format: int64 <br /> |
+| `leafASNStart` _integer_ | Deprecated: ignored, the Fabric object has it, kept so configs exported by 26.05 can be imported |  | Format: int64 <br /> |
+| `leafASNEnd` _integer_ | Deprecated: ignored, the Fabric object has it, kept so configs exported by 26.05 can be imported |  | Format: int64 <br /> |
 | `protocolSubnet` _Prefix_ |  |  |  |
 | `vtepSubnet` _Prefix_ |  |  |  |
 | `fabricSubnet` _Prefix_ |  |  |  |
 | `proxyExternalSubnet` _Prefix_ |  |  |  |
 | `baseVPCCommunity` _string_ |  |  |  |
 | `vpcIRBVLANs` _VLANRange array_ |  |  |  |
-| `vpcWorkaroundVLANs` _VLANRange array_ | Deprecated: ignored, kept so configs exported by older releases can be imported |  |  |
-| `vpcWorkaroundSubnet` _Prefix_ | Deprecated: ignored, kept so configs exported by older releases can be imported |  |  |
 | `th5WorkaroundVLANs` _VLANRange array_ |  |  |  |
 | `eslagMACBase` _string_ |  |  |  |
 | `eslagESIPrefix` _string_ |  |  |  |
-| `mclagSessionSubnet` _Prefix_ |  |  |  |
+| `mclagSessionSubnet` _Prefix_ | Deprecated: ignored, kept so configs exported by 26.05 can be imported |  |  |
 | `defaultSwitchUsers` _object (keys:string, values:[SwitchUser](#switchuser))_ |  |  |  |
-| `defaultAlloyConfig` _AlloyConfig_ |  |  |  |
+| `defaultAlloyConfig` _AlloyConfig_ | Deprecated: ignored, kept so configs exported by 26.05 can be imported |  |  |
 | `excludeNOSInstallers` _boolean_ |  |  |  |
+| `userProvidedNOS` _boolean_ | UserProvidedNOS keeps NOS images out of the installer, they're uploaded to the control node by the user instead |  |  |
 | `includeONIE` _boolean_ |  |  |  |
 | `includeBCM` _boolean_ |  |  |  |
 | `includeCLSP` _boolean_ |  |  |  |
 | `includeCumulus` _boolean_ |  |  |  |
 | `allowExtraSwitchProfiles` _boolean_ |  |  |  |
-| `disableBFD` _boolean_ |  |  |  |
+| `disableBFD` _boolean_ | Deprecated: ignored, the Fabric object has it, kept so configs exported by 26.05 can be imported |  |  |
 | `agentHeartbeatInterval` _integer_ | AgentHeartbeatInterval is how often switch agents report their status and refresh metrics, in seconds: 15 (default) to 3600 |  |  |
 | `agentEnforceInterval` _integer_ | AgentEnforceInterval is how often switch agents re-apply their full config, in seconds: 120 (default) to 86400 |  |  |
 | `observability` _Observability_ |  |  |  |
@@ -457,7 +455,7 @@ Fabricator defines configuration for the Fabricator controller
 | --- | --- | --- | --- |
 | `apiVersion` _string_ | `fabricator.githedgehog.com/v1beta1` | | |
 | `kind` _string_ | `Fabricator` | | |
-| `metadata` _[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta)_ | Refer to Kubernetes API documentation for fields of `metadata`. |  |  |
+| `metadata` _[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta)_ | Refer to Kubernetes API documentation for fields of `metadata`. |  |  |
 | `spec` _[FabricatorSpec](#fabricatorspec)_ |  |  |  |
 | `status` _[FabricatorStatus](#fabricatorstatus)_ |  |  |  |
 
@@ -495,13 +493,13 @@ _Appears in:_
 | `isBootstrap` _boolean_ |  |  |  |
 | `isInstall` _boolean_ |  |  |  |
 | `versions` _[Versions](#versions)_ |  |  |  |
-| `lastAttemptTime` _[Time](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta)_ | Time of the last attempt to apply configuration |  |  |
+| `lastAttemptTime` _[Time](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta)_ | Time of the last attempt to apply configuration |  |  |
 | `lastAttemptGen` _integer_ | Generation of the last attempt to apply configuration |  |  |
-| `lastAppliedTime` _[Time](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta)_ | Time of the last successful configuration application |  |  |
+| `lastAppliedTime` _[Time](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta)_ | Time of the last successful configuration application |  |  |
 | `lastAppliedGen` _integer_ | Generation of the last successful configuration application |  |  |
 | `lastAppliedController` _string_ | Controller version that applied the last successful configuration |  |  |
-| `lastStatusCheck` _[Time](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta)_ | Time of the last status check |  |  |
-| `conditions` _[Condition](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#condition-v1-meta) array_ | Conditions of the fabricator, includes readiness marker for use with kubectl wait |  |  |
+| `lastStatusCheck` _[Time](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta)_ | Time of the last status check |  |  |
+| `conditions` _[Condition](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#condition-v1-meta) array_ | Conditions of the fabricator, includes readiness marker for use with kubectl wait |  |  |
 | `components` _[ComponentsStatus](#componentsstatus)_ |  |  |  |
 | `release` _string_ |  |  |  |
 | `releaseChannel` _string_ |  |  |  |
@@ -543,7 +541,7 @@ _Appears in:_
 | Field | Description | Default | Validation |
 | --- | --- | --- | --- |
 | `enable` _boolean_ |  |  |  |
-| `asn` _integer_ |  |  |  |
+| `asn` _integer_ | Deprecated: ignored, the Fabric object has it, kept so configs exported by 26.05 can be imported |  | Format: int64 <br /> |
 | `mac` _string_ |  |  |  |
 | `observability` _[GatewayObservability](#gatewayobservability)_ |  |  |  |
 | `communities` _object (keys:string, values:string)_ |  |  |  |
@@ -639,7 +637,6 @@ _Appears in:_
 | `controller` _Version_ |  |  |  |
 | `agent` _Version_ |  |  |  |
 | `dataplane` _Version_ |  |  |  |
-| `frr` _Version_ | Deprecated: ignored, FRR is part of the dataplane |  |  |
 
 
 #### ObservabilityConfig
