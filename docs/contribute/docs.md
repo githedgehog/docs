@@ -182,7 +182,7 @@ You can use Tabs to better organize content.
 
 ### Diagrams
 
-You can directly include Mermaid diagrams in your Markdown files. Details can be found [here](https://mermaid.js.org/config/Tutorials.html).
+You can directly include Mermaid diagrams in your Markdown files. Details can be found [here](https://mermaid.js.org/ecosystem/tutorials.html).
 
 ``` mermaid
 graph LR
