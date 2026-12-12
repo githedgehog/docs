@@ -359,7 +359,7 @@ able to route traffic to it, as there is no MAC learning.
 The DHCP server included with the Fabric has been updated to support L3VNI
 mode. When a VPC is using the included DHCP server and is in L3VNI mode,
 the DHCP server will send a DHCP lease with a short duration, so that the DHCP client will immediately request a new
-lease. The DHCP renewal traffic allows the network to detect the host and redistribute the route via BGP. 
+lease. The DHCP renewal traffic allows the network to detect the host and redistribute the route via BGP.
 Subsequent lease requests will use the configured lease duration.
 
 If a user elects to use their own DHCP server or statically assign IP addresses, it

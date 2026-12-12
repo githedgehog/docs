@@ -56,7 +56,7 @@ spec:
             basicAuth:
               password: "insert_password_or_token_here"
               username: "1234567"
-            labels: 
+            labels:
               some: label # (3)!
             url: https://[your-loki-server].grafana.net/loki/api/v1/push
         prometheus:

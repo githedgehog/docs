@@ -17,10 +17,10 @@ List of common variables used in Hedgehog Grafana dashboards
 
 ## Switch Critical Resources
 
-![Screenshot of grafana dashboard displaying availability of critical resources of the ASIC.](./boards/ASIC-Critical-Resources-stats.png) 
+![Screenshot of grafana dashboard displaying availability of critical resources of the ASIC.](./boards/ASIC-Critical-Resources-stats.png)
 
 
-This table reports usage and capacity of ASIC's programmable resources 
+This table reports usage and capacity of ASIC's programmable resources
 such as:
 
 - Access control lists
@@ -39,7 +39,7 @@ Dashboard ID:
 
 ## Fabric
 
-![Screenshot of grafana dashboard displaying line graphs with BGP stats.](./boards/BGP-Fabric-stats.png) 
+![Screenshot of grafana dashboard displaying line graphs with BGP stats.](./boards/BGP-Fabric-stats.png)
 
 Fabric underlay and external peering monitoring. Including reporting for:
 
@@ -58,7 +58,7 @@ Dashboard ID:
 
 ## Interfaces
 
-![Screenshot of grafana dashboard showing switch interface counters.](./boards/Interfaces-stats.png) 
+![Screenshot of grafana dashboard showing switch interface counters.](./boards/Interfaces-stats.png)
 
 
 Switch interfaces monitoring visualization that includes:
@@ -98,7 +98,7 @@ Dashboard ID:
 
 ## Platform
 
-![Screenshot of grafana dashboard with temperature gauges.](./boards/Platform-stats.png) 
+![Screenshot of grafana dashboard with temperature gauges.](./boards/Platform-stats.png)
 
 
 Information from PSU, temperature sensors and fan trays:
@@ -133,7 +133,7 @@ Dashboard ID:
 
 ## Node Exporter
 
-![Screenshot of grafana standard grafana node exporter dashboard](./boards/NodeFull.png) 
+![Screenshot of grafana standard grafana node exporter dashboard](./boards/NodeFull.png)
 
 [Grafana Node Exporter Full](https://grafana.com/grafana/dashboards/1860-node-exporter-full/) is an opensource Grafana board that provide
 visualizations for monitoring Linux nodes. In particular case Node Exporter is used to track SONiC OS own stats such as

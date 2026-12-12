@@ -52,7 +52,7 @@ Hedgehog supplies a [flatcar
 ISO](https://github.com/githedgehog/control-usb-root/pkgs/container/fabricator%2Fflatcar-discovery) that is UEFI bootable to assist in the
 discovery of the NIC names and other topology information. Use `oras` to
 download the ISO and write it to suitable media, or attach it via virtual
-media. 
+media.
 
 For USB media, first locate the Flatcar version number in the Software Versions section of the [release notes](../release-notes/index.md).
 Next go to the [flatcar stable releases](https://stable.release.flatcar-linux.net/amd64-usr/) and select the
