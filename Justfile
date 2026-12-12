@@ -33,7 +33,7 @@ release := trim_start_match(branch_current, "release/")
 _release := if branch_current == "master" { "dev" } else { release }
 _alias := if branch_current == branch_latest { "latest" } else if branch_current == "master" { "master" } else { "" }
 
-# Shoud version that will be deployed (to publish branch)
+# Should version that will be deployed (to publish branch)
 @version:
   echo "Release '{{_release}}' alias '{{_alias}}'"
 
