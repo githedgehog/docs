@@ -184,6 +184,5 @@ For convenience [here is the JSON](./boards/grafana_alarm.json) used to
 configure this alarm. Values that should be changed to match your environment
 contain the string "Hedgehog".
 
-Grafana has a [learning
-journey](https://grafana.com/docs/learning-journeys/logs-alert-creation/) to
-assist users in creating and configuring alerts.
+Grafana documents how to create alerts from Loki logs in
+[Loki alerting](https://grafana.com/docs/grafana/latest/datasources/loki/alerting/).
