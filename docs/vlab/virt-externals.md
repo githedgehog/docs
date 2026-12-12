@@ -283,7 +283,7 @@ Let's now connect some of the VPCs to the internet using the virtual external we
 ### External peering via the Fabric
 
 We can create an external peering via the Fabric either using the hhfab utility or
-by manually creating the necessary kubernetes objects. For example, using hhfab:
+by manually creating the necessary Kubernetes objects. For example, using hhfab:
 
 ```
 ubuntu@docs:~/hhfab$ ./hhfab vlab setup-peerings 1~external-01:s=subnet-01
@@ -305,7 +305,7 @@ ubuntu@docs:~/hhfab$ ./hhfab vlab setup-peerings 1~external-01:s=subnet-01
 10:50:24 INF VPC and External Peerings setup complete took=41.484322857s
 ```
 
-We can verify that the above command is equivalent to creating the following kubernetes object:
+We can verify that the above command is equivalent to creating the following Kubernetes object:
 
 ```
 core@control-1 ~ $ kubectl get externalpeering vpc-01--external-01 -o yaml
