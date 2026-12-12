@@ -62,7 +62,7 @@ reapply the configuration on a regular interval during normal operation.
 
 #### Restoring Agent State
 
-In some cases, the Switch Agent may become unable to apply  configuration
+In some cases, the Switch Agent may become unable to apply configuration
 changes. If the agent continues to log the same configuration diff for longer
 than five minutes, it can be considered stuck. Before attempting these steps
 reach out to Hedgehog as this is likely a bug. If an agent is stuck, the

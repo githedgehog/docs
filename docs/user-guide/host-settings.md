@@ -78,7 +78,7 @@ port, there is no need to create an additional link layer device.
 
 At times, it is desirable to configure a single port that emits more than one
 VLAN tag, which is called VLAN trunking. To create a trunk port, attach the VPC
-subnet to the  desired port, multiple VPC subnets can be connected to a single
+subnet to the desired port, multiple VPC subnets can be connected to a single
 connection object:
 
 ```bash
