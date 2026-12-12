@@ -636,8 +636,6 @@ and managed by the Fabric
     * Issue: Detaching ExternalPeering may cause VPCPeering on the Border Leaf group to stop working
     * Workaround: VPCPeering on the Border Leaf group should be recreated
 
-
-
 ## Alpha-3
 
 ### SONiC support
