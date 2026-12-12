@@ -11,7 +11,7 @@ List of common variables used in Hedgehog Grafana dashboards
 - **vrf** (Label: VRF): `label_values(vrf)` - VRF name (Multi-value)
 - **neighbor** (Label: Neighbor): `label_values(neighbor)` - BGP Neighbor IP address(Multi-value)
 - **interface** (Label: Interface): `label_values(interface)` - Switch Interface name as defined in wiring (Multi-value)
-- **file** (Label: File): `label_valuse(filename)` - Name of Logs file to inspect (Loki)
+- **file** (Label: File): `label_values(filename)` - Name of Logs file to inspect (Loki)
 - **datasource** (Label: Data Source)" `prometheus` - Data source for dashboard
   queries, alternatively `loki` for logging.
 
@@ -41,7 +41,7 @@ Dashboard ID:
 
 ![Screenshot of grafana dashboard displaying line graphs with BGP stats.](./boards/BGP-Fabric-stats.png) 
 
-Fabric underlay and external peering monitoring. Including reporing for:
+Fabric underlay and external peering monitoring. Including reporting for:
 
 - BGP Neighbors
 - BGP Session state

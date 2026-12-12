@@ -15,7 +15,7 @@ possible to set port speeds (for non-breakout and non-group ports), port group s
 
 ## Port Naming
 
-Each switch port is named using one of the the following formats:
+Each switch port is named using one of the following formats:
 
 - `M<management-port-number>`
     - `<management-port-number>` is the management port number starting from `1` (usually only one named `1` for most

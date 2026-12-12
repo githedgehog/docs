@@ -115,7 +115,7 @@ spec:
     - gateway
   bootstrap:
    disk: "/dev/sda" # disk to install OS on, e.g. "sda" or "nvme0n1"
-  management: # interface that connects gateway to private hh managment network
+  management: # interface that connects gateway to private hh management network
     interface: enp2s0
 ```
 
