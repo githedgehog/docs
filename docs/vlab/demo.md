@@ -275,7 +275,7 @@ OPTIONS:
 
 #### How to read the output
 
-`test-connectivity` reports whether the *observed* behaviour matches the
+`test-connectivity` reports whether the *observed* behavior matches the
 *intent* declared on the fabric, not whether every ping succeeds. For each
 pair of servers it first reads the VPCs, VPCPeering objects, and
 GatewayPeering objects to determine the intended reachability, then runs a
