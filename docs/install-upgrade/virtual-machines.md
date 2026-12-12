@@ -24,7 +24,7 @@ These apply to both control and gateway nodes.
     ```
 
 - To Disable Secure boot in Proxmox:
-  - Start the VM, enter the UEFI configuration 
+  - Start the VM, enter the UEFI configuration
   - Navigate via keyboard Device Manager -> Secure Boot Configuration. Ensure
     it is disabled.
 - Use VirtIO devices wherever possible.
