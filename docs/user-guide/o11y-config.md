@@ -16,7 +16,7 @@ of the Prometheus and Loki servers.
 
 Telemetry can be enabled after installation of the fabric. There are two YAML
 objects that control the telemetry configuration. The first YAML object
-configures the credentials and  URL for the collectors. The second configures
+configures the credentials and URL for the collectors. The second configures
 which metrics are sent via Grafana Alloy.
 
 ## Grafana Cloud Configuration

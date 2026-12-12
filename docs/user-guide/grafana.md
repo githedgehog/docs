@@ -27,7 +27,7 @@ such as:
 - IPv4 Routes
 - IPv4 Nexthops
 - IPv4 Neighbors
-- IP Multicast  Entries
+- IP Multicast Entries
 - MAC Forwarding Database
 
 [Critical Resource Stats Dashboard](https://grafana.com/grafana/dashboards/24413-hedgehog-switch-critical-resources/)
