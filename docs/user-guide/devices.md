@@ -59,10 +59,10 @@ switch also needs `spec.topology.fabric` and `spec.topology.domains`, see
 
 ### RDMA over Converged Ethernet (RoCE) version 2
 RDMA over converged ethernet (RoCE) allows for RDMA communication over conventional
-ethernet devices. RoCE isn't available on every switch, check the [switch
-catalog](../reference/profiles.md) for `RoCE: true`. Enabling RoCE on a SONiC-based switch
+ethernet devices. RoCE isn't available on every switch; check the [switch
+catalog](../reference/profiles.md) for `RoCE: true`. Enabling RoCE on a Broadcom SONiC-based switch
 requires the switch to reboot in order to configure the hardware and associated
-queues. Once a switch is in RoCE mode the port breakouts cannot be changed,
+queues. Once a switch is in RoCE mode, its port breakouts [cannot be changed](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-1-and-Switch-Ports/Quality-of-Service/#configure-qos-and-breakout-ports-simultaneously),
 regardless of the NOS.
 !!! warning
     Users are advised to set the port breakouts as desired, and confirm
@@ -72,7 +72,7 @@ regardless of the NOS.
 
 When enabling RoCE on a switch, the buffers inside the switch are configured to
 be lossless, and ingress traffic is classified based on the DSCP value inside
-the IP packet header. Lossless mode enables PFC on traffic class 3 and ECN marking.
+the IP packet header. Lossless mode enables PFC on traffic class 3 and ECN marking on traffic class 6.
 
 === "Broadcom SONiC"
 
@@ -129,20 +129,22 @@ places.
 
 When RoCE traffic is using VXLAN, the inner packet DSCP information is copied
 to the outer packet at the time of encapsulation. Likewise the outer DSCP
-information is copied to the inner packet when the packet is deencapsulated.
+information is copied to the inner packet when the packet is decapsulated.
 This process preserves the traffic classification even through a VXLAN tunnel.
 
 
 #### RoCE Traffic Spreading
 
-The RoCE protocol adds another input for hashing of traffic to ensure load is
+The RoCE protocol contains another input for hashing of traffic to ensure load is
 spread across links. On Broadcom SONiC switches that support it, enable `ecmp.roceQPN`, which includes the QPN in the hash calculation.
-Check the QPN column in the [switch catalog](../reference/profiles.md); not every Broadcom switch supports it.
+Check the QPN column in the [switch catalog](../reference/profiles.md).
 
-To spread RoCE traffic, including VXLAN-encapsulated RoCE, Cumulus Linux supports [adaptive routing](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-3/Routing/Equal-Cost-Multipath-Load-Sharing/#adaptive-routing-1).
+To spread RoCE traffic, including VXLAN-encapsulated RoCE, Cumulus Linux supports adaptive routing.
 Adaptive routing is available on Spectrum-4 and later ASICs, but 800G ports
-must be broken out to smaller bandwidths or run at a lower bandwidth. Adaptive routing is a feature of
-the Spectrum-X networking platform which is both host-side NIC and the NVIDIA switches.
+must be broken out to smaller bandwidths or run at a lower bandwidth. For more details and restrictions see [adaptive routing](https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-519/Layer-3/Routing/Equal-Cost-Multipath-Load-Sharing/#adaptive-routing-1).
+Adaptive routing is a feature of the Spectrum-X networking platform which is both
+NVIDIA host-side NICs and NVIDIA switches. The Hedgehog fabric can enable
+adaptive routing on NVIDIA switches.
 
 ## Switch Groups
 
