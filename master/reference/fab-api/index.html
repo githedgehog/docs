@@ -2781,12 +2781,6 @@ You can find latest version in the <a href="https://github.com/githedgehog/fabri
 <td></td>
 <td></td>
 </tr>
-<tr>
-<td><code>gatewayFRR</code> <em>object (keys:string, values:<a href="#componentstatus">ComponentStatus</a>)</em></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
 </tbody>
 </table>
 <h4 id="controlconfig">ControlConfig</h4>
@@ -2957,7 +2951,7 @@ You can find latest version in the <a href="https://github.com/githedgehog/fabri
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -3253,7 +3247,7 @@ You can find latest version in the <a href="https://github.com/githedgehog/fabri
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -3388,21 +3382,21 @@ You can find latest version in the <a href="https://github.com/githedgehog/fabri
 </tr>
 <tr>
 <td><code>spineASN</code> <em>integer</em></td>
+<td>Deprecated: ignored, the Fabric object has it, kept so configs exported by 26.05 can be imported</td>
 <td></td>
-<td></td>
-<td></td>
+<td>Format: int64 <br /></td>
 </tr>
 <tr>
 <td><code>leafASNStart</code> <em>integer</em></td>
+<td>Deprecated: ignored, the Fabric object has it, kept so configs exported by 26.05 can be imported</td>
 <td></td>
-<td></td>
-<td></td>
+<td>Format: int64 <br /></td>
 </tr>
 <tr>
 <td><code>leafASNEnd</code> <em>integer</em></td>
+<td>Deprecated: ignored, the Fabric object has it, kept so configs exported by 26.05 can be imported</td>
 <td></td>
-<td></td>
-<td></td>
+<td>Format: int64 <br /></td>
 </tr>
 <tr>
 <td><code>protocolSubnet</code> <em>Prefix</em></td>
@@ -3441,18 +3435,6 @@ You can find latest version in the <a href="https://github.com/githedgehog/fabri
 <td></td>
 </tr>
 <tr>
-<td><code>vpcWorkaroundVLANs</code> <em>VLANRange array</em></td>
-<td>Deprecated: ignored, kept so configs exported by older releases can be imported</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>vpcWorkaroundSubnet</code> <em>Prefix</em></td>
-<td>Deprecated: ignored, kept so configs exported by older releases can be imported</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
 <td><code>th5WorkaroundVLANs</code> <em>VLANRange array</em></td>
 <td></td>
 <td></td>
@@ -3472,7 +3454,7 @@ You can find latest version in the <a href="https://github.com/githedgehog/fabri
 </tr>
 <tr>
 <td><code>mclagSessionSubnet</code> <em>Prefix</em></td>
-<td></td>
+<td>Deprecated: ignored, kept so configs exported by 26.05 can be imported</td>
 <td></td>
 <td></td>
 </tr>
@@ -3484,13 +3466,19 @@ You can find latest version in the <a href="https://github.com/githedgehog/fabri
 </tr>
 <tr>
 <td><code>defaultAlloyConfig</code> <em>AlloyConfig</em></td>
-<td></td>
+<td>Deprecated: ignored, kept so configs exported by 26.05 can be imported</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td><code>excludeNOSInstallers</code> <em>boolean</em></td>
 <td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>userProvidedNOS</code> <em>boolean</em></td>
+<td>UserProvidedNOS keeps NOS images out of the installer, they're uploaded to the control node by the user instead</td>
 <td></td>
 <td></td>
 </tr>
@@ -3526,7 +3514,7 @@ You can find latest version in the <a href="https://github.com/githedgehog/fabri
 </tr>
 <tr>
 <td><code>disableBFD</code> <em>boolean</em></td>
-<td></td>
+<td>Deprecated: ignored, the Fabric object has it, kept so configs exported by 26.05 can be imported</td>
 <td></td>
 <td></td>
 </tr>
@@ -3638,7 +3626,7 @@ You can find latest version in the <a href="https://github.com/githedgehog/fabri
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -3716,7 +3704,7 @@ You can find latest version in the <a href="https://github.com/githedgehog/fabri
 <td></td>
 </tr>
 <tr>
-<td><code>lastAttemptTime</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>lastAttemptTime</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td>Time of the last attempt to apply configuration</td>
 <td></td>
 <td></td>
@@ -3728,7 +3716,7 @@ You can find latest version in the <a href="https://github.com/githedgehog/fabri
 <td></td>
 </tr>
 <tr>
-<td><code>lastAppliedTime</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>lastAppliedTime</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td>Time of the last successful configuration application</td>
 <td></td>
 <td></td>
@@ -3746,13 +3734,13 @@ You can find latest version in the <a href="https://github.com/githedgehog/fabri
 <td></td>
 </tr>
 <tr>
-<td><code>lastStatusCheck</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>lastStatusCheck</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td>Time of the last status check</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><code>conditions</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#condition-v1-meta">Condition</a> array</em></td>
+<td><code>conditions</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#condition-v1-meta">Condition</a> array</em></td>
 <td>Conditions of the fabricator, includes readiness marker for use with kubectl wait</td>
 <td></td>
 <td></td>
@@ -3855,9 +3843,9 @@ You can find latest version in the <a href="https://github.com/githedgehog/fabri
 </tr>
 <tr>
 <td><code>asn</code> <em>integer</em></td>
+<td>Deprecated: ignored, the Fabric object has it, kept so configs exported by 26.05 can be imported</td>
 <td></td>
-<td></td>
-<td></td>
+<td>Format: int64 <br /></td>
 </tr>
 <tr>
 <td><code>mac</code> <em>string</em></td>
@@ -4051,12 +4039,6 @@ You can find latest version in the <a href="https://github.com/githedgehog/fabri
 <tr>
 <td><code>dataplane</code> <em>Version</em></td>
 <td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>frr</code> <em>Version</em></td>
-<td>Deprecated: ignored, FRR is part of the dataplane</td>
 <td></td>
 <td></td>
 </tr>
