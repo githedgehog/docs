@@ -247,6 +247,20 @@ is set to `tcp` or `udp`.
     such as error types; until then, you can use protocol number `"1"` to match
     ICMP packets.
 
+!!! note "Fragmented packets"
+    Only the first fragment of a fragmented IP packet carries the transport
+    header. The following fragments do not match rules that set `proto` to the
+    packet's protocol (`tcp`, `udp`, or a protocol number such as `"132"`),
+    whether or not the rule sets ports, and evaluation continues with the next
+    rules and the default action. Rules without `proto` match these fragments.
+
+    For example, with `default: deny` and a rule allowing `proto: udp`, a UDP
+    datagram that the sender split into fragments is not delivered: only its
+    first fragment passes. To let such traffic through, add a rule without
+    `proto` that covers the same addresses. Conversely, a rule denying
+    `proto: udp` stops the first fragment only, and the following fragments
+    are handled by the next rules or the default action.
+
 [protocol number]: https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
 
 #### Matching TCP flags
@@ -299,7 +313,8 @@ receiving host is expected to discard or reset such segments, as they do not
 belong to any of its connections.
 
 Note that non-first IP fragments carry no TCP header: they do not match rules
-with `proto: tcp`, with or without TCP filters.
+with `proto: tcp`, with or without TCP filters (see
+[Fragmented packets](#match-block)).
 
 #### Optional `match` fields
 
