@@ -2310,6 +2310,60 @@ You're not viewing the latest version.
 </li>
         
           <li class="md-nav__item">
+  <a href="#gatewaystateinterface" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateInterface
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystateinterfacecounters" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateInterfaceCounters
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystatelldpneighbor" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateLLDPNeighbor
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystatetransceiver" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateTransceiver
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystatetransceiverchannel" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateTransceiverChannel
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interfaceoperstatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      InterfaceOperStatus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#peeringstatus_1" class="md-nav__link">
     <span class="md-ellipsis">
       PeeringStatus
@@ -5008,6 +5062,60 @@ You're not viewing the latest version.
   <a href="#gatewaystate" class="md-nav__link">
     <span class="md-ellipsis">
       GatewayState
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystateinterface" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateInterface
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystateinterfacecounters" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateInterfaceCounters
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystatelldpneighbor" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateLLDPNeighbor
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystatetransceiver" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateTransceiver
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystatetransceiverchannel" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateTransceiverChannel
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interfaceoperstatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      InterfaceOperStatus
     </span>
   </a>
   
@@ -10407,6 +10515,456 @@ clear, omit to accept both</p>
 <td></td>
 <td></td>
 </tr>
+<tr>
+<td><code>interfaces</code> <em>object (keys:string, values:<a href="#gatewaystateinterface">GatewayStateInterface</a>)</em></td>
+<td>Interfaces state, keyed by the spec interface name</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>transceivers</code> <em>object (keys:string, values:<a href="#gatewaystatetransceiver">GatewayStateTransceiver</a>)</em></td>
+<td>Transceivers state, keyed by the spec interface name</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="gatewaystateinterface">GatewayStateInterface</h4>
+<p><em>Appears in:</em>
+- <a href="#gatewaystate">GatewayState</a></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+<th>Default</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oper</code> <em><a href="#interfaceoperstatus">InterfaceOperStatus</a></em></td>
+<td></td>
+<td></td>
+<td>Enum: [up down testing unknown dormant notPresent lowerLayerDown] <br /></td>
+</tr>
+<tr>
+<td><code>mac</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>change</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
+<td>When the oper status last changed</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>speed</code> <em>string</em></td>
+<td>Link speed, e.g. 2.5G, 25G, 100G</td>
+<td></td>
+<td>Pattern: <code>^[0-9]+(\.[0-9]+)?[MGT]$</code> <br /></td>
+</tr>
+<tr>
+<td><code>auto</code> <em>boolean</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>fec</code> <em>string</em></td>
+<td>FEC mode, e.g. rs, fc, disabled</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>counters</code> <em><a href="#gatewaystateinterfacecounters">GatewayStateInterfaceCounters</a></em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lldpNeighbors</code> <em><a href="#gatewaystatelldpneighbor">GatewayStateLLDPNeighbor</a> array</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>linkFlapCount</code> <em>integer</em></td>
+<td>Number of link flaps</td>
+<td></td>
+<td>Format: int64 <br />Maximum: 4.294967295e+09 <br />Minimum: 0 <br /></td>
+</tr>
+</tbody>
+</table>
+<h4 id="gatewaystateinterfacecounters">GatewayStateInterfaceCounters</h4>
+<p>GatewayStateInterfaceCounters are in bits, not bytes, like the switch ones</p>
+<p><em>Appears in:</em>
+- <a href="#gatewaystateinterface">GatewayStateInterface</a></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+<th>Default</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inb</code> <em>integer</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>inbps</code> <em>float</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ind</code> <em>integer</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ine</code> <em>integer</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>inpps</code> <em>float</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>outb</code> <em>integer</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>outbps</code> <em>float</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>outd</code> <em>integer</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>oute</code> <em>integer</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>outpps</code> <em>float</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>clear</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
+<td>When the counters were last reset, e.g. on dataplane start</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="gatewaystatelldpneighbor">GatewayStateLLDPNeighbor</h4>
+<p><em>Appears in:</em>
+- <a href="#gatewaystateinterface">GatewayStateInterface</a></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+<th>Default</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chassis</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sysName</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sysDescr</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>portID</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>portDescr</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ttl</code> <em>integer</em></td>
+<td>TTL advertised by the neighbor, seconds</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
+<td>When the neighbor entry was last updated</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>manuf</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>model</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>serial</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mac</code> <em>string</em></td>
+<td>MAC of the neighbor port: the LLDP source MAC, or the port ID if it's a MAC address</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>port</code> <em>string</em></td>
+<td>Human-readable neighbor port name: the port ID, or the port description if the port ID is a MAC address</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="gatewaystatetransceiver">GatewayStateTransceiver</h4>
+<p><em>Appears in:</em>
+- <a href="#gatewaystate">GatewayState</a></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+<th>Default</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>descr</code> <em>string</em></td>
+<td>Human-readable module type, e.g. "OSFP112 800GBASE-DR8" or "SFP+ 10GBASE-LR"</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cable</code> <em>string</em></td>
+<td>Cable class, e.g. DAC or FIBER</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>formFactor</code> <em>string</em></td>
+<td>OpenConfig form factor, e.g. SFP_PLUS, OSFP112</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>connType</code> <em>string</em></td>
+<td>OpenConfig connector type, e.g. LC_CONNECTOR, MPO_2x12_CONNECTOR, NO_SEPARABLE_CONNECTOR (DACs)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>present</code> <em>string</em></td>
+<td>PRESENT or NOT_PRESENT</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>length</code> <em>float</em></td>
+<td>Cable length in meters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>temp</code> <em>float</em></td>
+<td>Module temperature in Celsius</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>voltage</code> <em>float</em></td>
+<td>Module supply voltage in volts</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>serial</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vendor</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vendorPart</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vendorOUI</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vendorRev</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>firmware</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cmis</code> <em>string</em></td>
+<td>CMIS module state, e.g. Ready; CMIS modules only</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cmisRev</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cmisApp</code> <em>integer</em></td>
+<td>Active CMIS application selection code</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>channels</code> <em>object (keys:string, values:<a href="#gatewaystatetransceiverchannel">GatewayStateTransceiverChannel</a>)</em></td>
+<td>Per-lane state, keyed by the lane index starting from 0</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="gatewaystatetransceiverchannel">GatewayStateTransceiverChannel</h4>
+<p><em>Appears in:</em>
+- <a href="#gatewaystatetransceiver">GatewayStateTransceiver</a></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+<th>Default</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in</code> <em>float</em></td>
+<td>Input (rx) power in dBm</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>out</code> <em>float</em></td>
+<td>Output (tx) power in dBm</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>bias</code> <em>float</em></td>
+<td>Laser bias current in mA</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="interfaceoperstatus">InterfaceOperStatus</h4>
+<p><em>Underlying type:</em> <em>string</em></p>
+<p><em>Validation:</em>
+- Enum: [up down testing unknown dormant notPresent lowerLayerDown]</p>
+<p><em>Appears in:</em>
+- <a href="#gatewaystateinterface">GatewayStateInterface</a></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>up</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>down</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>testing</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unknown</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dormant</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>notPresent</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lowerLayerDown</code></td>
+<td></td>
+</tr>
 </tbody>
 </table>
 <h4 id="peeringstatus_1">PeeringStatus</h4>
@@ -13512,6 +14070,12 @@ Presence of this struct enables the feature; omitting it leaves the ports unprot
 <tr>
 <td><code>maxPathsEBGP</code> <em>integer</em></td>
 <td>MaxPathsIBGP defines the maximum number of IBGP paths to be configured</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>l2NexthopGroup</code> <em>boolean</em></td>
+<td>L2NexthopGroup sets the L2_NEXTHOP_GROUP switch resource on Broadcom SONiC, needed on some ASICs (e.g. TD4)<br />to fail over traffic to multihomed (<abbr title="Ethernet Segment Link Aggregation (RFC 7432)">ESLAG</abbr>) servers, at the cost of half the MAC and ARP scale.<br />Left unset, the agent doesn't change it.</td>
 <td></td>
 <td></td>
 </tr>
