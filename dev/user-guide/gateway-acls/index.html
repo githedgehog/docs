@@ -2479,6 +2479,20 @@ is set to <code>tcp</code> or <code>udp</code>.</p>
 such as error types; until then, you can use protocol number <code>"1"</code> to match
 ICMP packets.</p>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Fragmented packets</p>
+<p>Only the first fragment of a fragmented IP packet carries the transport
+header. The following fragments do not match rules that set <code>proto</code> to the
+packet's protocol (<code>tcp</code>, <code>udp</code>, or a protocol number such as <code>"132"</code>),
+whether or not the rule sets ports, and evaluation continues with the next
+rules and the default action. Rules without <code>proto</code> match these fragments.</p>
+<p>For example, with <code>default: deny</code> and a rule allowing <code>proto: udp</code>, a UDP
+datagram that the sender split into fragments is not delivered: only its
+first fragment passes. To let such traffic through, add a rule without
+<code>proto</code> that covers the same addresses. Conversely, a rule denying
+<code>proto: udp</code> stops the first fragment only, and the following fragments
+are handled by the next rules or the default action.</p>
+</div>
 <h4 id="matching-tcp-flags">Matching TCP flags</h4>
 <p>For TCP traffic, a rule can also match on the flags of TCP segments, using
 field <strong><code>tcpFilters.flags</code></strong> in the <code>match</code> block. Each flag (<code>fin</code>, <code>syn</code>,
@@ -2522,7 +2536,8 @@ such as a stray ACK segment, still go through if another rule allows them. The
 receiving host is expected to discard or reset such segments, as they do not
 belong to any of its connections.</p>
 <p>Note that non-first IP fragments carry no TCP header: they do not match rules
-with <code>proto: tcp</code>, with or without TCP filters.</p>
+with <code>proto: tcp</code>, with or without TCP filters (see
+<a href="#match-block">Fragmented packets</a>).</p>
 <h4 id="optional-match-fields">Optional <code>match</code> fields</h4>
 <p>Everything in <code>match</code> is optional, and omitting a field widens the rule:</p>
 <table>
@@ -3127,7 +3142,7 @@ deny rule and let all TCP segments from <code>vpc-02</code> through.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">October 28, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 16, 2026</span>
   </span>
 
     
