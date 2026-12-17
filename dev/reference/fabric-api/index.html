@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hedgehog Open Network Fabric Documentation">
+        <meta name="description" content="Hedgehog Open Network Fabric: a Kubernetes-native, multi-tenant data center BGP EVPN/VXLAN fabric for SONiC and NVIDIA Cumulus Linux switches, with AI/multi-plane support. Also includes Hedgehog Gateway.">
       
       
         <meta name="author" content="Hedgehog Authors">
@@ -26,7 +26,7 @@
     
     
       
-        <title>Fabric & Gateway APIs - Open Network Fabric</title>
+        <title>Fabric & Gateway APIs - Hedgehog Open Network Fabric and Gateway</title>
       
     
     
@@ -129,7 +129,7 @@ You're not viewing the latest version.
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="https://docs.hedgehog.cloud" title="Open Network Fabric" class="md-header__button md-logo" aria-label="Open Network Fabric" data-md-component="logo">
+    <a href="https://docs.hedgehog.cloud" title="Hedgehog Open Network Fabric and Gateway" class="md-header__button md-logo" aria-label="Hedgehog Open Network Fabric and Gateway" data-md-component="logo">
       
   <img src="../../assets/logo.webp" alt="logo">
 
@@ -142,7 +142,7 @@ You're not viewing the latest version.
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Open Network Fabric
+            Hedgehog Open Network Fabric and Gateway
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -268,12 +268,12 @@ You're not viewing the latest version.
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="https://docs.hedgehog.cloud" title="Open Network Fabric" class="md-nav__button md-logo" aria-label="Open Network Fabric" data-md-component="logo">
+    <a href="https://docs.hedgehog.cloud" title="Hedgehog Open Network Fabric and Gateway" class="md-nav__button md-logo" aria-label="Hedgehog Open Network Fabric and Gateway" data-md-component="logo">
       
   <img src="../../assets/logo.webp" alt="logo">
 
     </a>
-    Open Network Fabric
+    Hedgehog Open Network Fabric and Gateway
   </label>
   
     <div class="md-nav__source">
@@ -6395,7 +6395,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 </tr>
 <tr>
 <td><code>installID</code> <em>string</em></td>
-<td>ID of the agent installation, used to track NOS re-installs</td>
+<td>ID of the agent installation, used to track <abbr title="Network Operating System">NOS</abbr> re-installs</td>
 <td></td>
 <td></td>
 </tr>
@@ -6407,7 +6407,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 </tr>
 <tr>
 <td><code>bootID</code> <em>string</em></td>
-<td>ID for the NOS boot, used to track NOS reboots</td>
+<td>ID for the <abbr title="Network Operating System">NOS</abbr> boot, used to track <abbr title="Network Operating System">NOS</abbr> reboots</td>
 <td></td>
 <td></td>
 </tr>
@@ -6741,7 +6741,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 <tbody>
 <tr>
 <td><code>nos</code> <em><a href="#switchstatenos">SwitchStateNOS</a></em></td>
-<td>Information about the switch and NOS</td>
+<td>Information about the switch and <abbr title="Network Operating System">NOS</abbr></td>
 <td></td>
 <td></td>
 </tr>
@@ -7681,7 +7681,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 </tbody>
 </table>
 <h4 id="switchstatenos">SwitchStateNOS</h4>
-<p>SwitchStateNOS contains information about the switch and NOS received from the switch itself by the agent</p>
+<p>SwitchStateNOS contains information about the switch and <abbr title="Network Operating System">NOS</abbr> received from the switch itself by the agent</p>
 <p><em>Appears in:</em>
 - <a href="#switchstate">SwitchState</a></p>
 <table>
@@ -7702,25 +7702,25 @@ switch itself as well as the state of the agent and applied configuration.</p>
 </tr>
 <tr>
 <td><code>buildCommit</code> <em>string</em></td>
-<td>NOS build commit</td>
+<td><abbr title="Network Operating System">NOS</abbr> build commit</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td><code>buildDate</code> <em>string</em></td>
-<td>NOS build date</td>
+<td><abbr title="Network Operating System">NOS</abbr> build date</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td><code>builtBy</code> <em>string</em></td>
-<td>NOS build user</td>
+<td><abbr title="Network Operating System">NOS</abbr> build user</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td><code>configDBVersion</code> <em>string</em></td>
-<td>NOS config DB version, such as "version_4_2_1"</td>
+<td><abbr title="Network Operating System">NOS</abbr> config DB version, such as "version_4_2_1"</td>
 <td></td>
 <td></td>
 </tr>
@@ -7762,13 +7762,13 @@ switch itself as well as the state of the agent and applied configuration.</p>
 </tr>
 <tr>
 <td><code>productDescription</code> <em>string</em></td>
-<td>NOS product description, such as "Enterprise SONiC Distribution by Broadcom - Enterprise Base package"</td>
+<td><abbr title="Network Operating System">NOS</abbr> product description, such as "Enterprise SONiC Distribution by Broadcom - Enterprise Base package"</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td><code>productVersion</code> <em>string</em></td>
-<td>NOS product version, empty for Broadcom SONiC</td>
+<td><abbr title="Network Operating System">NOS</abbr> product version, empty for Broadcom SONiC</td>
 <td></td>
 <td></td>
 </tr>
@@ -7780,7 +7780,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 </tr>
 <tr>
 <td><code>softwareVersion</code> <em>string</em></td>
-<td>NOS software version, such as "4.2.0-Enterprise_Base"</td>
+<td><abbr title="Network Operating System">NOS</abbr> software version, such as "4.2.0-Enterprise_Base"</td>
 <td></td>
 <td></td>
 </tr>
@@ -13853,7 +13853,7 @@ Fabrics are not cabled to each other and reach each other by peering as external
 </tbody>
 </table>
 <h4 id="switchboot">SwitchBoot</h4>
-<p>SwitchBoot identifies the switch when it's booted to install the NOS, by serial number or MAC address. Each of them
+<p>SwitchBoot identifies the switch when it's booted to install the <abbr title="Network Operating System">NOS</abbr>, by serial number or MAC address. Each of them
 must be unique across switches.</p>
 <p><em>Appears in:</em>
 - <a href="#switchspec">SwitchSpec</a></p>
@@ -14210,13 +14210,13 @@ Only one of Profile or Group can be set</p>
 <tbody>
 <tr>
 <td><code>nos</code> <em>string</em></td>
-<td>NOSName defines how port is named in the NOS</td>
+<td>NOSName defines how port is named in the <abbr title="Network Operating System">NOS</abbr></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td><code>baseNOSName</code> <em>string</em></td>
-<td>BaseNOSName defines the base NOS name that could be used together with the profile to generate the actual NOS name (e.g. breakouts)</td>
+<td>BaseNOSName defines the base <abbr title="Network Operating System">NOS</abbr> name that could be used together with the profile to generate the actual <abbr title="Network Operating System">NOS</abbr> name (e.g. breakouts)</td>
 <td></td>
 <td></td>
 </tr>
@@ -14280,7 +14280,7 @@ Only one of Profile or Group can be set</p>
 <tbody>
 <tr>
 <td><code>nos</code> <em>string</em></td>
-<td>NOSName defines how group is named in the NOS</td>
+<td>NOSName defines how group is named in the <abbr title="Network Operating System">NOS</abbr></td>
 <td></td>
 <td></td>
 </tr>
@@ -14354,7 +14354,7 @@ Only one of Profile or Group can be set</p>
 </tr>
 <tr>
 <td><code>supported</code> <em>object (keys:string, values:<a href="#switchprofileportprofilebreakoutmode">SwitchProfilePortProfileBreakoutMode</a>)</em></td>
-<td>Supported defines the supported breakout modes for the profile with the NOS name offsets</td>
+<td>Supported defines the supported breakout modes for the profile with the <abbr title="Network Operating System">NOS</abbr> name offsets</td>
 <td></td>
 <td></td>
 </tr>
@@ -14376,7 +14376,7 @@ Only one of Profile or Group can be set</p>
 <tbody>
 <tr>
 <td><code>offsets</code> <em>string array</em></td>
-<td>Offsets defines the breakout NOS port name offset from the port NOS Name for each breakout mode</td>
+<td>Offsets defines the breakout <abbr title="Network Operating System">NOS</abbr> port name offset from the port <abbr title="Network Operating System">NOS</abbr> Name for each breakout mode</td>
 <td></td>
 <td></td>
 </tr>
@@ -14486,13 +14486,13 @@ Only one of Profile or Group can be set</p>
 </tr>
 <tr>
 <td><code>nosType</code> <em>NOSType</em></td>
-<td>NOSType defines the NOS type to be used for the switch</td>
+<td>NOSType defines the <abbr title="Network Operating System">NOS</abbr> type to be used for the switch</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td><code>platform</code> <em>string</em></td>
-<td>Platform is what expected to be request by ONIE and displayed in the NOS</td>
+<td>Platform is what expected to be request by ONIE and displayed in the <abbr title="Network Operating System">NOS</abbr></td>
 <td></td>
 <td></td>
 </tr>
