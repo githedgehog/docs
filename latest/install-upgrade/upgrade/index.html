@@ -6,13 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hedgehog Open Network Fabric Documentation">
+        <meta name="description" content="Hedgehog Open Network Fabric: a Kubernetes-native, multi-tenant data center BGP EVPN/VXLAN fabric for SONiC and NVIDIA Cumulus Linux switches, with AI/multi-plane support. Also includes Hedgehog Gateway.">
       
       
         <meta name="author" content="Hedgehog Authors">
       
       
-        <link rel="canonical" href="https://docs.hedgehog.cloud/26.05/install-upgrade/upgrade/">
+        <link rel="canonical" href="https://docs.hedgehog.cloud/26.06/install-upgrade/upgrade/">
       
       
         <link rel="prev" href="../virtual-machines/">
@@ -26,7 +26,7 @@
     
     
       
-        <title>Upgrade - Open Network Fabric</title>
+        <title>Upgrade - Hedgehog Open Network Fabric and Gateway</title>
       
     
     
@@ -129,7 +129,7 @@ You're not viewing the latest version.
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="https://docs.hedgehog.cloud" title="Open Network Fabric" class="md-header__button md-logo" aria-label="Open Network Fabric" data-md-component="logo">
+    <a href="https://docs.hedgehog.cloud" title="Hedgehog Open Network Fabric and Gateway" class="md-header__button md-logo" aria-label="Hedgehog Open Network Fabric and Gateway" data-md-component="logo">
       
   <img src="../../assets/logo.webp" alt="logo">
 
@@ -142,7 +142,7 @@ You're not viewing the latest version.
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Open Network Fabric
+            Hedgehog Open Network Fabric and Gateway
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -268,12 +268,12 @@ You're not viewing the latest version.
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="https://docs.hedgehog.cloud" title="Open Network Fabric" class="md-nav__button md-logo" aria-label="Open Network Fabric" data-md-component="logo">
+    <a href="https://docs.hedgehog.cloud" title="Hedgehog Open Network Fabric and Gateway" class="md-nav__button md-logo" aria-label="Hedgehog Open Network Fabric and Gateway" data-md-component="logo">
       
   <img src="../../assets/logo.webp" alt="logo">
 
     </a>
-    Open Network Fabric
+    Hedgehog Open Network Fabric and Gateway
   </label>
   
     <div class="md-nav__source">
@@ -755,6 +755,15 @@ You're not viewing the latest version.
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#upgrade-nvidia-cumulus-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      Upgrade NVIDIA Cumulus Linux
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1217,6 +1226,27 @@ You're not viewing the latest version.
   
   <span class="md-ellipsis">
     Gateway fail-over and redundancy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/gateway-rate-limiting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Rate limiting and ingress policy (experimental)
   </span>
   
 
@@ -1903,6 +1933,15 @@ You're not viewing the latest version.
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#upgrade-nvidia-cumulus-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      Upgrade NVIDIA Cumulus Linux
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1969,6 +2008,8 @@ objects are refused until it's done. Check that it's <code>Ready</code> with <co
 <a href="../../troubleshooting/fabric-controller/">Fabric Controller</a> for details.</p>
 <p>Check the <a href="../../release-notes/">release notes</a> for your version to see if a <a href="#upgrade-sonic">SONiC
 Upgrade</a> is available.</p>
+<p>If your fabric has NVIDIA switches, <a href="#upgrade-nvidia-cumulus-linux">upload the NVIDIA Cumulus Linux image</a> of the new
+release after the control node upgrade, as it's not included in the upgrade package.</p>
 <h3 id="upgrade-gateway-nodes">Upgrade gateway nodes</h3>
 <p>If your fabric has gateway nodes, upgrade them after the control node upgrade has finished.
 The same <code>hhfab build --mode=manual</code> run that generated the control node package also
@@ -2023,6 +2064,23 @@ switch reinstall --name switch-name</code>. The switch will be gracefully shutdo
 and reboot into the <code>ONIE</code> boot environment for reinstallation. After the
 switch boots the hedgehog agent will automatically restore the configuration
 and traffic will resume without user intervention.</p>
+<h2 id="upgrade-nvidia-cumulus-linux">Upgrade NVIDIA Cumulus Linux</h2>
+<p>NVIDIA Cumulus Linux images are never included in the upgrade package (see
+<a href="../install/#nvidia-cumulus-linux">NVIDIA Cumulus Linux</a>). After the control node upgrade, check whether the new release
+uses a Cumulus Linux version that isn't uploaded yet:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="gp">core@control-1 ~ $ </span>kubectl<span class="w"> </span>hhfab<span class="w"> </span>nos<span class="w"> </span>versions
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="go">NOS          VERSION  UPLOADED</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="go">cumulus-mlx  v5.19.0  no</span>
+</span></code></pre></div>
+<p>If it isn't uploaded, download the Cumulus Linux image of exactly that version for NVIDIA Spectrum switches (e.g.
+<code>cumulus-linux-5.19.0-mlx-amd64.bin</code>) from the
+<a href="https://enterprise-support.nvidia.com/s/downloads">NVIDIA Enterprise support portal</a>, copy it to the control node
+and upload it:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="gp">core@control-1 ~ $ </span>kubectl<span class="w"> </span>hhfab<span class="w"> </span>nos<span class="w"> </span>upload<span class="w"> </span>cumulus-mlx<span class="w"> </span>v5.19.0<span class="w"> </span>cumulus-linux-5.19.0-mlx-amd64.bin
+</span></code></pre></div>
+<p>Switches keep running their current Cumulus Linux version until they're reinstalled. As with SONiC, reinstalling a
+switch interrupts its traffic, so schedule a maintenance window and reinstall the switches one at a time with
+<code>kubectl fabric switch reinstall --name switch-name</code> once the new image is uploaded.</p>
 
 
 
@@ -2045,7 +2103,7 @@ and traffic will resume without user intervention.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 5, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 18, 2026</span>
   </span>
 
     

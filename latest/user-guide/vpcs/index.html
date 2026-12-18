@@ -6,13 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hedgehog Open Network Fabric Documentation">
+        <meta name="description" content="Hedgehog Open Network Fabric: a Kubernetes-native, multi-tenant data center BGP EVPN/VXLAN fabric for SONiC and NVIDIA Cumulus Linux switches, with AI/multi-plane support. Also includes Hedgehog Gateway.">
       
       
         <meta name="author" content="Hedgehog Authors">
       
       
-        <link rel="canonical" href="https://docs.hedgehog.cloud/26.05/user-guide/vpcs/">
+        <link rel="canonical" href="https://docs.hedgehog.cloud/26.06/user-guide/vpcs/">
       
       
         <link rel="prev" href="../host-settings/">
@@ -26,7 +26,7 @@
     
     
       
-        <title>VPCs and Namespaces - Open Network Fabric</title>
+        <title>VPCs and Namespaces - Hedgehog Open Network Fabric and Gateway</title>
       
     
     
@@ -129,7 +129,7 @@ You're not viewing the latest version.
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="https://docs.hedgehog.cloud" title="Open Network Fabric" class="md-header__button md-logo" aria-label="Open Network Fabric" data-md-component="logo">
+    <a href="https://docs.hedgehog.cloud" title="Hedgehog Open Network Fabric and Gateway" class="md-header__button md-logo" aria-label="Hedgehog Open Network Fabric and Gateway" data-md-component="logo">
       
   <img src="../../assets/logo.webp" alt="logo">
 
@@ -142,7 +142,7 @@ You're not viewing the latest version.
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Open Network Fabric
+            Hedgehog Open Network Fabric and Gateway
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -268,12 +268,12 @@ You're not viewing the latest version.
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="https://docs.hedgehog.cloud" title="Open Network Fabric" class="md-nav__button md-logo" aria-label="Open Network Fabric" data-md-component="logo">
+    <a href="https://docs.hedgehog.cloud" title="Hedgehog Open Network Fabric and Gateway" class="md-nav__button md-logo" aria-label="Hedgehog Open Network Fabric and Gateway" data-md-component="logo">
       
   <img src="../../assets/logo.webp" alt="logo">
 
     </a>
-    Open Network Fabric
+    Hedgehog Open Network Fabric and Gateway
   </label>
   
     <div class="md-nav__source">
@@ -1325,6 +1325,27 @@ You're not viewing the latest version.
   
   <span class="md-ellipsis">
     Gateway fail-over and redundancy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gateway-rate-limiting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Rate limiting and ingress policy (experimental)
   </span>
   
 
@@ -2575,7 +2596,7 @@ able to route traffic to it, as there is no MAC learning.</p>
 <p>The <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> server included with the Fabric has been updated to support <abbr title="Layer 3 virtual network identifier, part of VXLAN">L3VNI</abbr>
 mode. When a <abbr title="Virtual Private Cloud, similar to the public cloud VPC it provides an isolated private network for the resources with support for multiple subnets each with user-provided VLANs and on-demand DHCP">VPC</abbr> is using the included <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> server and is in <abbr title="Layer 3 virtual network identifier, part of VXLAN">L3VNI</abbr> mode,
 the <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> server will send a <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> lease with a short duration, so that the <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> client will immediately request a new
-lease. The <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> renewal traffic allows the network to detect the host and redistribute the route via <abbr title="Border Gateway Protocol">BGP</abbr>. 
+lease. The <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> renewal traffic allows the network to detect the host and redistribute the route via <abbr title="Border Gateway Protocol">BGP</abbr>.
 Subsequent lease requests will use the configured lease duration.</p>
 <p>If a user elects to use their own <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> server or statically assign IP addresses, it
 is recommended that the user set the following <code>sysctl</code> values on the end hosts:</p>
@@ -2615,7 +2636,7 @@ If the fabric <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> serv
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">October 9, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 12, 2026</span>
   </span>
 
     

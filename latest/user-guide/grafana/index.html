@@ -6,13 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hedgehog Open Network Fabric Documentation">
+        <meta name="description" content="Hedgehog Open Network Fabric: a Kubernetes-native, multi-tenant data center BGP EVPN/VXLAN fabric for SONiC and NVIDIA Cumulus Linux switches, with AI/multi-plane support. Also includes Hedgehog Gateway.">
       
       
         <meta name="author" content="Hedgehog Authors">
       
       
-        <link rel="canonical" href="https://docs.hedgehog.cloud/26.05/user-guide/grafana/">
+        <link rel="canonical" href="https://docs.hedgehog.cloud/26.06/user-guide/grafana/">
       
       
         <link rel="prev" href="../o11y-config/">
@@ -26,7 +26,7 @@
     
     
       
-        <title>Grafana Dashboards - Open Network Fabric</title>
+        <title>Grafana Dashboards - Hedgehog Open Network Fabric and Gateway</title>
       
     
     
@@ -129,7 +129,7 @@ You're not viewing the latest version.
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="https://docs.hedgehog.cloud" title="Open Network Fabric" class="md-header__button md-logo" aria-label="Open Network Fabric" data-md-component="logo">
+    <a href="https://docs.hedgehog.cloud" title="Hedgehog Open Network Fabric and Gateway" class="md-header__button md-logo" aria-label="Hedgehog Open Network Fabric and Gateway" data-md-component="logo">
       
   <img src="../../assets/logo.webp" alt="logo">
 
@@ -142,7 +142,7 @@ You're not viewing the latest version.
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Open Network Fabric
+            Hedgehog Open Network Fabric and Gateway
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -268,12 +268,12 @@ You're not viewing the latest version.
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="https://docs.hedgehog.cloud" title="Open Network Fabric" class="md-nav__button md-logo" aria-label="Open Network Fabric" data-md-component="logo">
+    <a href="https://docs.hedgehog.cloud" title="Hedgehog Open Network Fabric and Gateway" class="md-nav__button md-logo" aria-label="Hedgehog Open Network Fabric and Gateway" data-md-component="logo">
       
   <img src="../../assets/logo.webp" alt="logo">
 
     </a>
-    Open Network Fabric
+    Hedgehog Open Network Fabric and Gateway
   </label>
   
     <div class="md-nav__source">
@@ -1256,6 +1256,27 @@ You're not viewing the latest version.
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gateway-rate-limiting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Rate limiting and ingress policy (experimental)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1997,20 +2018,20 @@ described in <a href="../o11y-config/">Fabric Config</a> section.</p>
 <li><strong>vrf</strong> (Label: VRF): <code>label_values(vrf)</code> - VRF name (Multi-value)</li>
 <li><strong>neighbor</strong> (Label: Neighbor): <code>label_values(neighbor)</code> - <abbr title="Border Gateway Protocol">BGP</abbr> Neighbor IP address(Multi-value)</li>
 <li><strong>interface</strong> (Label: Interface): <code>label_values(interface)</code> - Switch Interface name as defined in wiring (Multi-value)</li>
-<li><strong>file</strong> (Label: File): <code>label_valuse(filename)</code> - Name of Logs file to inspect (Loki)</li>
+<li><strong>file</strong> (Label: File): <code>label_values(filename)</code> - Name of Logs file to inspect (Loki)</li>
 <li><strong>datasource</strong> (Label: Data Source)" <code>prometheus</code> - Data source for dashboard
   queries, alternatively <code>loki</code> for logging.</li>
 </ul>
 <h2 id="switch-critical-resources">Switch Critical Resources</h2>
-<p><a class="glightbox" href="../boards/ASIC-Critical-Resources-stats.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Screenshot of grafana dashboard displaying availability of critical resources of the ASIC." src="../boards/ASIC-Critical-Resources-stats.png" /></a> </p>
-<p>This table reports usage and capacity of <abbr title="Application Specific Integrated Circuit, the heart of a network switch.">ASIC</abbr>'s programmable resources 
+<p><a class="glightbox" href="../boards/ASIC-Critical-Resources-stats.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Screenshot of grafana dashboard displaying availability of critical resources of the ASIC." src="../boards/ASIC-Critical-Resources-stats.png" /></a></p>
+<p>This table reports usage and capacity of <abbr title="Application Specific Integrated Circuit, the heart of a network switch.">ASIC</abbr>'s programmable resources
 such as:</p>
 <ul>
 <li>Access control lists</li>
 <li>IPv4 Routes</li>
 <li>IPv4 Nexthops</li>
 <li>IPv4 Neighbors</li>
-<li>IP Multicast  Entries</li>
+<li>IP Multicast Entries</li>
 <li>MAC Forwarding Database</li>
 </ul>
 <p><a href="https://grafana.com/grafana/dashboards/24413-hedgehog-switch-critical-resources/">Critical Resource Stats Dashboard</a></p>
@@ -2018,8 +2039,8 @@ such as:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>24413
 </span></code></pre></div></p>
 <h2 id="fabric">Fabric</h2>
-<p><a class="glightbox" href="../boards/BGP-Fabric-stats.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Screenshot of grafana dashboard displaying line graphs with BGP stats." src="../boards/BGP-Fabric-stats.png" /></a> </p>
-<p>Fabric underlay and external peering monitoring. Including reporing for:</p>
+<p><a class="glightbox" href="../boards/BGP-Fabric-stats.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Screenshot of grafana dashboard displaying line graphs with BGP stats." src="../boards/BGP-Fabric-stats.png" /></a></p>
+<p>Fabric underlay and external peering monitoring. Including reporting for:</p>
 <ul>
 <li><abbr title="Border Gateway Protocol">BGP</abbr> Neighbors</li>
 <li><abbr title="Border Gateway Protocol">BGP</abbr> Session state</li>
@@ -2031,7 +2052,7 @@ such as:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>24414
 </span></code></pre></div></p>
 <h2 id="interfaces">Interfaces</h2>
-<p><a class="glightbox" href="../boards/Interfaces-stats.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Screenshot of grafana dashboard showing switch interface counters." src="../boards/Interfaces-stats.png" /></a> </p>
+<p><a class="glightbox" href="../boards/Interfaces-stats.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Screenshot of grafana dashboard showing switch interface counters." src="../boards/Interfaces-stats.png" /></a></p>
 <p>Switch interfaces monitoring visualization that includes:</p>
 <ul>
 <li>Interface Oper/Admin state</li>
@@ -2058,7 +2079,7 @@ such as:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>24416
 </span></code></pre></div></p>
 <h2 id="platform">Platform</h2>
-<p><a class="glightbox" href="../boards/Platform-stats.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Screenshot of grafana dashboard with temperature gauges." src="../boards/Platform-stats.png" /></a> </p>
+<p><a class="glightbox" href="../boards/Platform-stats.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Screenshot of grafana dashboard with temperature gauges." src="../boards/Platform-stats.png" /></a></p>
 <p>Information from PSU, temperature sensors and fan trays:</p>
 <ul>
 <li>Input/output PSU voltage</li>
@@ -2078,7 +2099,7 @@ such as:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>24389
 </span></code></pre></div></p>
 <h2 id="node-exporter">Node Exporter</h2>
-<p><a class="glightbox" href="../boards/NodeFull.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Screenshot of grafana standard grafana node exporter dashboard" src="../boards/NodeFull.png" /></a> </p>
+<p><a class="glightbox" href="../boards/NodeFull.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Screenshot of grafana standard grafana node exporter dashboard" src="../boards/NodeFull.png" /></a></p>
 <p><a href="https://grafana.com/grafana/dashboards/1860-node-exporter-full/">Grafana Node Exporter Full</a> is an opensource Grafana board that provide
 visualizations for monitoring Linux nodes. In particular case Node Exporter is used to track SONiC OS own stats such as</p>
 <ul>
@@ -2113,7 +2134,7 @@ visualizations for monitoring Linux nodes. In particular case Node Exporter is u
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">April 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 12, 2026</span>
   </span>
 
     

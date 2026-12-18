@@ -6,13 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hedgehog Open Network Fabric Documentation">
+        <meta name="description" content="Hedgehog Open Network Fabric: a Kubernetes-native, multi-tenant data center BGP EVPN/VXLAN fabric for SONiC and NVIDIA Cumulus Linux switches, with AI/multi-plane support. Also includes Hedgehog Gateway.">
       
       
         <meta name="author" content="Hedgehog Authors">
       
       
-        <link rel="canonical" href="https://docs.hedgehog.cloud/26.05/">
+        <link rel="canonical" href="https://docs.hedgehog.cloud/26.06/">
       
       
       
@@ -24,7 +24,7 @@
     
     
       
-        <title>Open Network Fabric</title>
+        <title>Hedgehog Open Network Fabric and Gateway</title>
       
     
     
@@ -127,7 +127,7 @@ You're not viewing the latest version.
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="https://docs.hedgehog.cloud" title="Open Network Fabric" class="md-header__button md-logo" aria-label="Open Network Fabric" data-md-component="logo">
+    <a href="https://docs.hedgehog.cloud" title="Hedgehog Open Network Fabric and Gateway" class="md-header__button md-logo" aria-label="Hedgehog Open Network Fabric and Gateway" data-md-component="logo">
       
   <img src="assets/logo.webp" alt="logo">
 
@@ -140,7 +140,7 @@ You're not viewing the latest version.
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Open Network Fabric
+            Hedgehog Open Network Fabric and Gateway
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -266,12 +266,12 @@ You're not viewing the latest version.
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="https://docs.hedgehog.cloud" title="Open Network Fabric" class="md-nav__button md-logo" aria-label="Open Network Fabric" data-md-component="logo">
+    <a href="https://docs.hedgehog.cloud" title="Hedgehog Open Network Fabric and Gateway" class="md-nav__button md-logo" aria-label="Hedgehog Open Network Fabric and Gateway" data-md-component="logo">
       
   <img src="assets/logo.webp" alt="logo">
 
     </a>
-    Open Network Fabric
+    Hedgehog Open Network Fabric and Gateway
   </label>
   
     <div class="md-nav__source">
@@ -1152,6 +1152,27 @@ You're not viewing the latest version.
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="user-guide/gateway-rate-limiting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Rate limiting and ingress policy (experimental)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1808,10 +1829,14 @@ public cloud to private environments. It comes without vendor lock-in.</p>
 <p>The Fabric is built around the concept of VPCs (Virtual Private Clouds), similar to public cloud offerings. It provides a
 multi-tenant API to define the user intent on network isolation and connectivity, which is automatically transformed
 into configuration for switches and software appliances.</p>
+<p>Under the hood, the Fabric builds a <abbr title="Border Gateway Protocol">BGP</abbr> EVPN/<abbr title="Virtual Extensible LAN, a tunneling protocol that enables network virtualization">VXLAN</abbr> overlay on a spine-leaf topology, and its Gateway nodes use NVIDIA
+ConnectX-7 NICs. See <a href="install-upgrade/supported-devices/">supported devices</a> for the full list of switches.</p>
 <p>You can read more about its <a href="concepts/overview/">concepts</a> and <a href="architecture/overview/">architecture</a> in the
 documentation.</p>
+<p>The Fabric can be deployed on switches running <a href="reference/profiles/">Broadcom SONiC or NVIDIA Cumulus Linux</a> and simplifies configuration of <a href="user-guide/devices/#rdma-over-converged-ethernet-roce-version-2">RoCEv2 and lossless Ethernet</a>.</p>
 <p>You can find out how to <a href="getting-started/download/">download</a> and try the Fabric on the self-hosted
 <a href="vlab/overview/">fully virtualized lab</a> or on <a href="install-upgrade/install/">hardware</a>.</p>
+<p>The source of this documentation is available as plain Markdown in the <a href="https://github.com/githedgehog/docs">githedgehog/docs GitHub repository</a>.</p>
 
 
 
@@ -1834,7 +1859,7 @@ documentation.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 25, 2024</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 8, 2026</span>
   </span>
 
     

@@ -6,13 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Hedgehog Open Network Fabric Documentation">
+        <meta name="description" content="Hedgehog Open Network Fabric: a Kubernetes-native, multi-tenant data center BGP EVPN/VXLAN fabric for SONiC and NVIDIA Cumulus Linux switches, with AI/multi-plane support. Also includes Hedgehog Gateway.">
       
       
         <meta name="author" content="Hedgehog Authors">
       
       
-        <link rel="canonical" href="https://docs.hedgehog.cloud/26.05/reference/fabric-api/">
+        <link rel="canonical" href="https://docs.hedgehog.cloud/26.06/reference/fabric-api/">
       
       
         <link rel="prev" href="../../user-guide/multi-fabric/">
@@ -26,7 +26,7 @@
     
     
       
-        <title>Fabric & Gateway APIs - Open Network Fabric</title>
+        <title>Fabric & Gateway APIs - Hedgehog Open Network Fabric and Gateway</title>
       
     
     
@@ -129,7 +129,7 @@ You're not viewing the latest version.
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="https://docs.hedgehog.cloud" title="Open Network Fabric" class="md-header__button md-logo" aria-label="Open Network Fabric" data-md-component="logo">
+    <a href="https://docs.hedgehog.cloud" title="Hedgehog Open Network Fabric and Gateway" class="md-header__button md-logo" aria-label="Hedgehog Open Network Fabric and Gateway" data-md-component="logo">
       
   <img src="../../assets/logo.webp" alt="logo">
 
@@ -142,7 +142,7 @@ You're not viewing the latest version.
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Open Network Fabric
+            Hedgehog Open Network Fabric and Gateway
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -268,12 +268,12 @@ You're not viewing the latest version.
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="https://docs.hedgehog.cloud" title="Open Network Fabric" class="md-nav__button md-logo" aria-label="Open Network Fabric" data-md-component="logo">
+    <a href="https://docs.hedgehog.cloud" title="Hedgehog Open Network Fabric and Gateway" class="md-nav__button md-logo" aria-label="Hedgehog Open Network Fabric and Gateway" data-md-component="logo">
       
   <img src="../../assets/logo.webp" alt="logo">
 
     </a>
-    Open Network Fabric
+    Hedgehog Open Network Fabric and Gateway
   </label>
   
     <div class="md-nav__source">
@@ -1135,6 +1135,27 @@ You're not viewing the latest version.
   
   <span class="md-ellipsis">
     Gateway fail-over and redundancy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/gateway-rate-limiting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Rate limiting and ingress policy (experimental)
   </span>
   
 
@@ -2310,6 +2331,60 @@ You're not viewing the latest version.
 </li>
         
           <li class="md-nav__item">
+  <a href="#gatewaystateinterface" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateInterface
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystateinterfacecounters" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateInterfaceCounters
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystatelldpneighbor" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateLLDPNeighbor
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystatetransceiver" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateTransceiver
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystatetransceiverchannel" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateTransceiverChannel
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interfaceoperstatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      InterfaceOperStatus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#peeringstatus_1" class="md-nav__link">
     <span class="md-ellipsis">
       PeeringStatus
@@ -2955,24 +3030,6 @@ You're not viewing the latest version.
 </li>
         
           <li class="md-nav__item">
-  <a href="#connmclag" class="md-nav__link">
-    <span class="md-ellipsis">
-      ConnMCLAG
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#connmclagdomain" class="md-nav__link">
-    <span class="md-ellipsis">
-      ConnMCLAGDomain
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#connmesh" class="md-nav__link">
     <span class="md-ellipsis">
       ConnMesh
@@ -3390,15 +3447,6 @@ You're not viewing the latest version.
   <a href="#switchstatus" class="md-nav__link">
     <span class="md-ellipsis">
       SwitchStatus
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#switchtoswitchlink" class="md-nav__link">
-    <span class="md-ellipsis">
-      SwitchToSwitchLink
     </span>
   </a>
   
@@ -5041,6 +5089,60 @@ You're not viewing the latest version.
 </li>
         
           <li class="md-nav__item">
+  <a href="#gatewaystateinterface" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateInterface
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystateinterfacecounters" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateInterfaceCounters
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystatelldpneighbor" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateLLDPNeighbor
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystatetransceiver" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateTransceiver
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gatewaystatetransceiverchannel" class="md-nav__link">
+    <span class="md-ellipsis">
+      GatewayStateTransceiverChannel
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interfaceoperstatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      InterfaceOperStatus
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#peeringstatus_1" class="md-nav__link">
     <span class="md-ellipsis">
       PeeringStatus
@@ -5686,24 +5788,6 @@ You're not viewing the latest version.
 </li>
         
           <li class="md-nav__item">
-  <a href="#connmclag" class="md-nav__link">
-    <span class="md-ellipsis">
-      ConnMCLAG
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#connmclagdomain" class="md-nav__link">
-    <span class="md-ellipsis">
-      ConnMCLAGDomain
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#connmesh" class="md-nav__link">
     <span class="md-ellipsis">
       ConnMesh
@@ -6127,15 +6211,6 @@ You're not viewing the latest version.
 </li>
         
           <li class="md-nav__item">
-  <a href="#switchtoswitchlink" class="md-nav__link">
-    <span class="md-ellipsis">
-      SwitchToSwitchLink
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#switchtopology" class="md-nav__link">
     <span class="md-ellipsis">
       SwitchTopology
@@ -6284,7 +6359,7 @@ Switch object.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -6320,7 +6395,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 </tr>
 <tr>
 <td><code>installID</code> <em>string</em></td>
-<td>ID of the agent installation, used to track NOS re-installs</td>
+<td>ID of the agent installation, used to track <abbr title="Network Operating System">NOS</abbr> re-installs</td>
 <td></td>
 <td></td>
 </tr>
@@ -6332,18 +6407,18 @@ switch itself as well as the state of the agent and applied configuration.</p>
 </tr>
 <tr>
 <td><code>bootID</code> <em>string</em></td>
-<td>ID for the NOS boot, used to track NOS reboots</td>
+<td>ID for the <abbr title="Network Operating System">NOS</abbr> boot, used to track <abbr title="Network Operating System">NOS</abbr> reboots</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><code>lastHeartbeat</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>lastHeartbeat</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td>Time of the last heartbeat from the agent</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><code>lastAttemptTime</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>lastAttemptTime</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td>Time of the last attempt to apply configuration</td>
 <td></td>
 <td></td>
@@ -6355,7 +6430,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>lastAppliedTime</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>lastAppliedTime</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td>Time of the last successful configuration application</td>
 <td></td>
 <td></td>
@@ -6373,7 +6448,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>conditions</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#condition-v1-meta">Condition</a> array</em></td>
+<td><code>conditions</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#condition-v1-meta">Condition</a> array</em></td>
 <td>Conditions of the agent, includes readiness marker for use with kubectl wait</td>
 <td></td>
 <td></td>
@@ -6666,7 +6741,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 <tbody>
 <tr>
 <td><code>nos</code> <em><a href="#switchstatenos">SwitchStateNOS</a></em></td>
-<td>Information about the switch and NOS</td>
+<td>Information about the switch and <abbr title="Network Operating System">NOS</abbr></td>
 <td></td>
 <td></td>
 </tr>
@@ -6752,7 +6827,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>lastUpTime</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>lastUpTime</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td></td>
 <td></td>
 <td></td>
@@ -6797,13 +6872,13 @@ switch itself as well as the state of the agent and applied configuration.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>lastEstab</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>lastEstab</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><code>lastRead</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>lastRead</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td></td>
 <td></td>
 <td></td>
@@ -6815,13 +6890,13 @@ switch itself as well as the state of the agent and applied configuration.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>lastReset</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>lastReset</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><code>lastWrite</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>lastWrite</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td></td>
 <td></td>
 <td></td>
@@ -6830,7 +6905,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 <td><code>localAS</code> <em>integer</em></td>
 <td></td>
 <td></td>
-<td></td>
+<td>Format: int64 <br />Maximum: 4.294967295e+09 <br />Minimum: 0 <br /></td>
 </tr>
 <tr>
 <td><code>msgs</code> <em><a href="#bgpmessages">BGPMessages</a></em></td>
@@ -6842,7 +6917,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 <td><code>peerAS</code> <em>integer</em></td>
 <td></td>
 <td></td>
-<td></td>
+<td>Format: int64 <br />Maximum: 4.294967295e+09 <br />Minimum: 0 <br /></td>
 </tr>
 <tr>
 <td><code>peerGroup</code> <em>string</em></td>
@@ -7301,7 +7376,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>change</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>change</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td></td>
 <td></td>
 <td></td>
@@ -7400,7 +7475,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>clear</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>clear</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td></td>
 <td></td>
 <td></td>
@@ -7568,7 +7643,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>updated</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>updated</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td>When the neighbor entry was last updated</td>
 <td></td>
 <td></td>
@@ -7606,7 +7681,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 </tbody>
 </table>
 <h4 id="switchstatenos">SwitchStateNOS</h4>
-<p>SwitchStateNOS contains information about the switch and NOS received from the switch itself by the agent</p>
+<p>SwitchStateNOS contains information about the switch and <abbr title="Network Operating System">NOS</abbr> received from the switch itself by the agent</p>
 <p><em>Appears in:</em>
 - <a href="#switchstate">SwitchState</a></p>
 <table>
@@ -7627,25 +7702,25 @@ switch itself as well as the state of the agent and applied configuration.</p>
 </tr>
 <tr>
 <td><code>buildCommit</code> <em>string</em></td>
-<td>NOS build commit</td>
+<td><abbr title="Network Operating System">NOS</abbr> build commit</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td><code>buildDate</code> <em>string</em></td>
-<td>NOS build date</td>
+<td><abbr title="Network Operating System">NOS</abbr> build date</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td><code>builtBy</code> <em>string</em></td>
-<td>NOS build user</td>
+<td><abbr title="Network Operating System">NOS</abbr> build user</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td><code>configDBVersion</code> <em>string</em></td>
-<td>NOS config DB version, such as "version_4_2_1"</td>
+<td><abbr title="Network Operating System">NOS</abbr> config DB version, such as "version_4_2_1"</td>
 <td></td>
 <td></td>
 </tr>
@@ -7687,13 +7762,13 @@ switch itself as well as the state of the agent and applied configuration.</p>
 </tr>
 <tr>
 <td><code>productDescription</code> <em>string</em></td>
-<td>NOS product description, such as "Enterprise SONiC Distribution by Broadcom - Enterprise Base package"</td>
+<td><abbr title="Network Operating System">NOS</abbr> product description, such as "Enterprise SONiC Distribution by Broadcom - Enterprise Base package"</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td><code>productVersion</code> <em>string</em></td>
-<td>NOS product version, empty for Broadcom SONiC</td>
+<td><abbr title="Network Operating System">NOS</abbr> product version, empty for Broadcom SONiC</td>
 <td></td>
 <td></td>
 </tr>
@@ -7705,7 +7780,7 @@ switch itself as well as the state of the agent and applied configuration.</p>
 </tr>
 <tr>
 <td><code>softwareVersion</code> <em>string</em></td>
-<td>NOS software version, such as "4.2.0-Enterprise_Base"</td>
+<td><abbr title="Network Operating System">NOS</abbr> software version, such as "4.2.0-Enterprise_Base"</td>
 <td></td>
 <td></td>
 </tr>
@@ -8094,7 +8169,7 @@ end user through API. Not intended to be modified by the user.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>expiry</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>expiry</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td>Expiry time of the lease</td>
 <td></td>
 <td></td>
@@ -8102,12 +8177,6 @@ end user through API. Not intended to be modified by the user.</p>
 <tr>
 <td><code>hostname</code> <em>string</em></td>
 <td>Hostname from <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> request</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>discover</code> <em>boolean</em></td>
-<td>Discover is true if the IP was offered to a client but not yet acked, not set anymore as offers are only kept in<br />memory by the <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> server</td>
 <td></td>
 <td></td>
 </tr>
@@ -8167,7 +8236,7 @@ Not intended to be modified by the user.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -8245,6 +8314,12 @@ Not intended to be modified by the user.</p>
 <tr>
 <td><code>circuitID</code> <em>string</em></td>
 <td>VLAN ID to identify specific subnet within the <abbr title="Virtual Private Cloud, similar to the public cloud VPC it provides an isolated private network for the resources with support for multiple subnets each with user-provided VLANs and on-demand DHCP">VPC</abbr>, such as "Vlan1000" as it's named on switch</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vlanNamespace</code> <em>string</em></td>
+<td>VLANNamespace of the <abbr title="Virtual Private Cloud, similar to the public cloud VPC it provides an isolated private network for the resources with support for multiple subnets each with user-provided VLANs and on-demand DHCP">VPC</abbr>, identifies the subnet together with the circuit ID among the ones of the relaying switch</td>
 <td></td>
 <td></td>
 </tr>
@@ -8393,7 +8468,7 @@ the progress of that refresh. The fabric controller only reconciles and accepts 
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -8479,13 +8554,13 @@ the progress of that refresh. The fabric controller only reconciles and accepts 
 <td></td>
 </tr>
 <tr>
-<td><code>startedAt</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>startedAt</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td>StartedAt is the time the refresh started</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><code>finishedAt</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>finishedAt</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td>FinishedAt is the time the refresh finished</td>
 <td></td>
 <td></td>
@@ -8623,7 +8698,7 @@ the progress of that refresh. The fabric controller only reconciles and accepts 
 <td></td>
 </tr>
 <tr>
-<td><code>conditions</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#condition-v1-meta">Condition</a> array</em></td>
+<td><code>conditions</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#condition-v1-meta">Condition</a> array</em></td>
 <td>Conditions of the fabric controller: Ready</td>
 <td></td>
 <td></td>
@@ -8762,7 +8837,7 @@ the progress of that refresh. The fabric controller only reconciles and accepts 
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -8811,7 +8886,7 @@ the progress of that refresh. The fabric controller only reconciles and accepts 
 <td><code>asn</code> <em>integer</em></td>
 <td>ASN is the remote ASN of the <abbr title="Border Gateway Protocol">BGP</abbr> neighbor</td>
 <td></td>
-<td></td>
+<td>Format: int64 <br />Maximum: 4.294967295e+09 <br />Minimum: 0 <br /></td>
 </tr>
 </tbody>
 </table>
@@ -8862,7 +8937,7 @@ the progress of that refresh. The fabric controller only reconciles and accepts 
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -9127,7 +9202,7 @@ the progress of that refresh. The fabric controller only reconciles and accepts 
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -9231,7 +9306,7 @@ the progress of that refresh. The fabric controller only reconciles and accepts 
 <td><code>asn</code> <em>integer</em></td>
 <td>ASN is the ASN of the gateway</td>
 <td></td>
-<td></td>
+<td>Format: int64 <br />Maximum: 4.294967295e+09 <br />Minimum: 0 <br /></td>
 </tr>
 <tr>
 <td><code>vtepMTU</code> <em>integer</em></td>
@@ -9731,7 +9806,7 @@ clear, omit to accept both</p>
 </thead>
 <tbody>
 <tr>
-<td><code>idleTimeout</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#duration-v1-meta">Duration</a></em></td>
+<td><code>idleTimeout</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#duration-v1-meta">Duration</a></em></td>
 <td>Time since the last packet after which flows are removed from the connection state table</td>
 <td></td>
 <td></td>
@@ -9752,7 +9827,7 @@ clear, omit to accept both</p>
 </thead>
 <tbody>
 <tr>
-<td><code>idleTimeout</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#duration-v1-meta">Duration</a></em></td>
+<td><code>idleTimeout</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#duration-v1-meta">Duration</a></em></td>
 <td>Time since the last packet after which flows are removed from the connection state table</td>
 <td></td>
 <td></td>
@@ -9871,7 +9946,7 @@ clear, omit to accept both</p>
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -10176,13 +10251,13 @@ clear, omit to accept both</p>
 <td><code>localAS</code> <em>integer</em></td>
 <td></td>
 <td></td>
-<td></td>
+<td>Format: int64 <br />Maximum: 4.294967295e+09 <br />Minimum: 0 <br /></td>
 </tr>
 <tr>
 <td><code>peerAS</code> <em>integer</em></td>
 <td></td>
 <td></td>
-<td></td>
+<td>Format: int64 <br />Maximum: 4.294967295e+09 <br />Minimum: 0 <br /></td>
 </tr>
 <tr>
 <td><code>remoteRouterID</code> <em>string</em></td>
@@ -10352,7 +10427,7 @@ clear, omit to accept both</p>
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -10386,7 +10461,7 @@ clear, omit to accept both</p>
 <td></td>
 </tr>
 <tr>
-<td><code>lastAppliedTime</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>lastAppliedTime</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td>Time of the last successful configuration application</td>
 <td></td>
 <td></td>
@@ -10398,7 +10473,7 @@ clear, omit to accept both</p>
 <td></td>
 </tr>
 <tr>
-<td><code>lastHeartbeat</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>lastHeartbeat</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td>Time of the last heartbeat from the agent</td>
 <td></td>
 <td></td>
@@ -10426,7 +10501,7 @@ clear, omit to accept both</p>
 </thead>
 <tbody>
 <tr>
-<td><code>lastCollectedTime</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#time-v1-meta">Time</a></em></td>
+<td><code>lastCollectedTime</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
 <td>LastCollectedTime is the time of the last successful collection of data from the dataplane API</td>
 <td></td>
 <td></td>
@@ -10459,6 +10534,456 @@ clear, omit to accept both</p>
 <td><code>bgp</code> <em><a href="#bgpstatus">BGPStatus</a></em></td>
 <td><abbr title="Border Gateway Protocol">BGP</abbr> is <abbr title="Border Gateway Protocol">BGP</abbr> status</td>
 <td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>interfaces</code> <em>object (keys:string, values:<a href="#gatewaystateinterface">GatewayStateInterface</a>)</em></td>
+<td>Interfaces state, keyed by the spec interface name</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>transceivers</code> <em>object (keys:string, values:<a href="#gatewaystatetransceiver">GatewayStateTransceiver</a>)</em></td>
+<td>Transceivers state, keyed by the spec interface name</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="gatewaystateinterface">GatewayStateInterface</h4>
+<p><em>Appears in:</em>
+- <a href="#gatewaystate">GatewayState</a></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+<th>Default</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oper</code> <em><a href="#interfaceoperstatus">InterfaceOperStatus</a></em></td>
+<td></td>
+<td></td>
+<td>Enum: [up down testing unknown dormant notPresent lowerLayerDown] <br /></td>
+</tr>
+<tr>
+<td><code>mac</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>change</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
+<td>When the oper status last changed</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>speed</code> <em>string</em></td>
+<td>Link speed, e.g. 2.5G, 25G, 100G</td>
+<td></td>
+<td>Pattern: <code>^[0-9]+(\.[0-9]+)?[MGT]$</code> <br /></td>
+</tr>
+<tr>
+<td><code>auto</code> <em>boolean</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>fec</code> <em>string</em></td>
+<td>FEC mode, e.g. rs, fc, disabled</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>counters</code> <em><a href="#gatewaystateinterfacecounters">GatewayStateInterfaceCounters</a></em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lldpNeighbors</code> <em><a href="#gatewaystatelldpneighbor">GatewayStateLLDPNeighbor</a> array</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>linkFlapCount</code> <em>integer</em></td>
+<td>Number of link flaps</td>
+<td></td>
+<td>Format: int64 <br />Maximum: 4.294967295e+09 <br />Minimum: 0 <br /></td>
+</tr>
+</tbody>
+</table>
+<h4 id="gatewaystateinterfacecounters">GatewayStateInterfaceCounters</h4>
+<p>GatewayStateInterfaceCounters are in bits, not bytes, like the switch ones</p>
+<p><em>Appears in:</em>
+- <a href="#gatewaystateinterface">GatewayStateInterface</a></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+<th>Default</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inb</code> <em>integer</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>inbps</code> <em>float</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ind</code> <em>integer</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ine</code> <em>integer</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>inpps</code> <em>float</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>outb</code> <em>integer</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>outbps</code> <em>float</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>outd</code> <em>integer</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>oute</code> <em>integer</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>outpps</code> <em>float</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>clear</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
+<td>When the counters were last reset, e.g. on dataplane start</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="gatewaystatelldpneighbor">GatewayStateLLDPNeighbor</h4>
+<p><em>Appears in:</em>
+- <a href="#gatewaystateinterface">GatewayStateInterface</a></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+<th>Default</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chassis</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sysName</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sysDescr</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>portID</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>portDescr</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ttl</code> <em>integer</em></td>
+<td>TTL advertised by the neighbor, seconds</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>updated</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#time-v1-meta">Time</a></em></td>
+<td>When the neighbor entry was last updated</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>manuf</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>model</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>serial</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mac</code> <em>string</em></td>
+<td>MAC of the neighbor port: the LLDP source MAC, or the port ID if it's a MAC address</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>port</code> <em>string</em></td>
+<td>Human-readable neighbor port name: the port ID, or the port description if the port ID is a MAC address</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="gatewaystatetransceiver">GatewayStateTransceiver</h4>
+<p><em>Appears in:</em>
+- <a href="#gatewaystate">GatewayState</a></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+<th>Default</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>descr</code> <em>string</em></td>
+<td>Human-readable module type, e.g. "OSFP112 800GBASE-DR8" or "SFP+ 10GBASE-LR"</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cable</code> <em>string</em></td>
+<td>Cable class, e.g. DAC or FIBER</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>formFactor</code> <em>string</em></td>
+<td>OpenConfig form factor, e.g. SFP_PLUS, OSFP112</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>connType</code> <em>string</em></td>
+<td>OpenConfig connector type, e.g. LC_CONNECTOR, MPO_2x12_CONNECTOR, NO_SEPARABLE_CONNECTOR (DACs)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>present</code> <em>string</em></td>
+<td>PRESENT or NOT_PRESENT</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>length</code> <em>float</em></td>
+<td>Cable length in meters</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>temp</code> <em>float</em></td>
+<td>Module temperature in Celsius</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>voltage</code> <em>float</em></td>
+<td>Module supply voltage in volts</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>serial</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vendor</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vendorPart</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vendorOUI</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vendorRev</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>firmware</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cmis</code> <em>string</em></td>
+<td>CMIS module state, e.g. Ready; CMIS modules only</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cmisRev</code> <em>string</em></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cmisApp</code> <em>integer</em></td>
+<td>Active CMIS application selection code</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>channels</code> <em>object (keys:string, values:<a href="#gatewaystatetransceiverchannel">GatewayStateTransceiverChannel</a>)</em></td>
+<td>Per-lane state, keyed by the lane index starting from 0</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="gatewaystatetransceiverchannel">GatewayStateTransceiverChannel</h4>
+<p><em>Appears in:</em>
+- <a href="#gatewaystatetransceiver">GatewayStateTransceiver</a></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+<th>Default</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in</code> <em>float</em></td>
+<td>Input (rx) power in dBm</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>out</code> <em>float</em></td>
+<td>Output (tx) power in dBm</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>bias</code> <em>float</em></td>
+<td>Laser bias current in mA</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="interfaceoperstatus">InterfaceOperStatus</h4>
+<p><em>Underlying type:</em> <em>string</em></p>
+<p><em>Validation:</em>
+- Enum: [up down testing unknown dormant notPresent lowerLayerDown]</p>
+<p><em>Appears in:</em>
+- <a href="#gatewaystateinterface">GatewayStateInterface</a></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>up</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>down</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>testing</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unknown</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dormant</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>notPresent</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lowerLayerDown</code></td>
 <td></td>
 </tr>
 </tbody>
@@ -10832,7 +11357,7 @@ worry about the details of how external system is attached to the Fabric.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -10877,7 +11402,7 @@ Effectively it represents <abbr title="Border Gateway Protocol">BGP</abbr> peeri
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -10955,7 +11480,7 @@ Unset values fall back to the fabric defaults.</p>
 <td><code>asn</code> <em>integer</em></td>
 <td>ASN (optional) is the ASN of the <abbr title="Border Gateway Protocol">BGP</abbr> neighbor, if not set any ASN other than the switch's own is accepted</td>
 <td></td>
-<td></td>
+<td>Format: int64 <br />Maximum: 4.294967295e+09 <br />Minimum: 0 <br /></td>
 </tr>
 <tr>
 <td><code>ip</code> <em>string</em></td>
@@ -11222,7 +11747,7 @@ Unset values fall back to the fabric defaults.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -11450,7 +11975,7 @@ filter routes from/to the external system.</p>
 <td><code>localASN</code> <em>integer</em></td>
 <td>LocalASN makes every attachment to this <abbr title="Definition of the &quot;external system&quot; to peer with (could be one or multiple devices such as edge/provider routers)">External</abbr> present the same ASN to the external system<br />instead of each border leaf's own. Changing it resets all sessions to this <abbr title="Definition of the &quot;external system&quot; to peer with (could be one or multiple devices such as edge/provider routers)">External</abbr>, and the<br />external system has to change its remote-as to match. Static attachments ignore it.</td>
 <td></td>
-<td></td>
+<td>Format: int64 <br />Maximum: 4.294967295e+09 <br />Minimum: 0 <br /></td>
 </tr>
 <tr>
 <td><code>inboundPrefixes</code> <em>object (keys:string, values:<a href="#externalinboundprefix">ExternalInboundPrefix</a>)</em></td>
@@ -11539,7 +12064,7 @@ non-overlapping. Users can create multiple IPv4Namespaces to allocate same <abbr
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -11638,7 +12163,7 @@ resources with support for multiple subnets each with user-provided VLANs and on
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -11682,7 +12207,7 @@ resources with support for multiple subnets each with user-provided VLANs and on
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -12035,7 +12560,7 @@ Minimal example of the <abbr title="Virtual Private Cloud, similar to the public
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -12369,8 +12894,7 @@ the underlay definition including Switches, Server, wiring between them and etc.
 - <a href="#connfabriclinkswitch">ConnFabricLinkSwitch</a>
 - <a href="#conngatewaylinkgateway">ConnGatewayLinkGateway</a>
 - <a href="#connstaticexternallinkswitch">ConnStaticExternalLinkSwitch</a>
-- <a href="#servertoswitchlink">ServerToSwitchLink</a>
-- <a href="#switchtoswitchlink">SwitchToSwitchLink</a></p>
+- <a href="#servertoswitchlink">ServerToSwitchLink</a></p>
 <table>
 <thead>
 <tr>
@@ -12424,7 +12948,7 @@ the underlay definition including Switches, Server, wiring between them and etc.
 </tbody>
 </table>
 <h4 id="conneslag">ConnESLAG</h4>
-<p>ConnESLAG defines the <abbr title="Ethernet Segment Link Aggregation (RFC 7432)">ESLAG</abbr> connection (port channel, single server to 2-4 switches with multiple links)</p>
+<p>ConnESLAG defines the <abbr title="Ethernet Segment Link Aggregation (RFC 7432)">ESLAG</abbr> connection (port channel, single server to 1-4 switches with one or more links)</p>
 <p><em>Appears in:</em>
 - <a href="#connectionspec">ConnectionSpec</a></p>
 <table>
@@ -12441,7 +12965,7 @@ the underlay definition including Switches, Server, wiring between them and etc.
 <td><code>links</code> <em><a href="#servertoswitchlink">ServerToSwitchLink</a> array</em></td>
 <td>Links is the list of server-to-switch links</td>
 <td></td>
-<td>MinItems: 2 <br /></td>
+<td>MinItems: 1 <br /></td>
 </tr>
 <tr>
 <td><code>mtu</code> <em>integer</em></td>
@@ -12600,69 +13124,6 @@ the underlay definition including Switches, Server, wiring between them and etc.
 <td>IP is the IP address of the switch side of the fabric link (switch port configuration)</td>
 <td></td>
 <td>Pattern: <code>^((25[0-5]\|(2[0-4]\|1\d\|[1-9]\|)\d)\.?\b)\{4\}/([1-2]?[0-9]\|3[0-2])$</code> <br /></td>
-</tr>
-</tbody>
-</table>
-<h4 id="connmclag">ConnMCLAG</h4>
-<p>Deprecated: ConnMCLAG defines the MCLAG connection (port channel, single server to pair of switches with multiple links)</p>
-<p><em>Appears in:</em>
-- <a href="#connectionspec">ConnectionSpec</a></p>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Description</th>
-<th>Default</th>
-<th>Validation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>links</code> <em><a href="#servertoswitchlink">ServerToSwitchLink</a> array</em></td>
-<td>Links is the list of server-to-switch links</td>
-<td></td>
-<td>MinItems: 2 <br /></td>
-</tr>
-<tr>
-<td><code>mtu</code> <em>integer</em></td>
-<td>MTU is the MTU to be configured on the switch port or port channel</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>fallback</code> <em>boolean</em></td>
-<td>Fallback is the optional flag that used to indicate one of the links in LACP port channel to be used as a fallback link</td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<h4 id="connmclagdomain">ConnMCLAGDomain</h4>
-<p>Deprecated: ConnMCLAGDomain defines the MCLAG domain connection which makes two switches into a single logical switch or
-redundancy group and allows to use MCLAG connections to connect servers in a multi-homed way.</p>
-<p><em>Appears in:</em>
-- <a href="#connectionspec">ConnectionSpec</a></p>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Description</th>
-<th>Default</th>
-<th>Validation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>peerLinks</code> <em><a href="#switchtoswitchlink">SwitchToSwitchLink</a> array</em></td>
-<td>PeerLinks is the list of peer links between the switches, used to pass server traffic between switch</td>
-<td></td>
-<td>MinItems: 1 <br /></td>
-</tr>
-<tr>
-<td><code>sessionLinks</code> <em><a href="#switchtoswitchlink">SwitchToSwitchLink</a> array</em></td>
-<td>SessionLinks is the list of session links between the switches, used only to pass MCLAG control plane and <abbr title="Border Gateway Protocol">BGP</abbr><br />traffic between switches</td>
-<td></td>
-<td>MinItems: 1 <br /></td>
 </tr>
 </tbody>
 </table>
@@ -12840,7 +13301,7 @@ in a single Connection object.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -12892,20 +13353,8 @@ in a single Connection object.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>mclag</code> <em><a href="#connmclag">ConnMCLAG</a></em></td>
-<td>Deprecated: MCLAG defines the MCLAG connection (port channel, single server to pair of switches with multiple links)</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
 <td><code>eslag</code> <em><a href="#conneslag">ConnESLAG</a></em></td>
-<td><abbr title="Ethernet Segment Link Aggregation (RFC 7432)">ESLAG</abbr> defines the <abbr title="Ethernet Segment Link Aggregation (RFC 7432)">ESLAG</abbr> connection (port channel, single server to 2-4 switches with multiple links)</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>mclagDomain</code> <em><a href="#connmclagdomain">ConnMCLAGDomain</a></em></td>
-<td>Deprecated: MCLAGDomain defines the MCLAG domain connection which makes two switches into a single logical switch for server multi-homing</td>
+<td><abbr title="Ethernet Segment Link Aggregation (RFC 7432)">ESLAG</abbr> defines the <abbr title="Ethernet Segment Link Aggregation (RFC 7432)">ESLAG</abbr> connection (port channel, single server to 1-4 switches with one or more links)</td>
 <td></td>
 <td></td>
 </tr>
@@ -12993,7 +13442,7 @@ Fabrics are not cabled to each other and reach each other by peering as external
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -13030,13 +13479,13 @@ Fabrics are not cabled to each other and reach each other by peering as external
 <td><code>spineASN</code> <em>integer</em></td>
 <td>SpineASN is the ASN shared by all spines of this domain, outside the leaf ASN range</td>
 <td></td>
-<td></td>
+<td>Format: int64 <br />Maximum: 4.294967295e+09 <br />Minimum: 0 <br /></td>
 </tr>
 <tr>
 <td><code>gatewayASN</code> <em>integer</em></td>
 <td>GatewayASN is the ASN shared by all gateways attached to this domain, outside the leaf ASN range</td>
 <td></td>
-<td></td>
+<td>Format: int64 <br />Maximum: 4.294967295e+09 <br />Minimum: 0 <br /></td>
 </tr>
 </tbody>
 </table>
@@ -13086,13 +13535,13 @@ Fabrics are not cabled to each other and reach each other by peering as external
 <td><code>leafASNStart</code> <em>integer</em></td>
 <td>LeafASNStart is the first ASN of the range leaves of this Fabric are allocated from</td>
 <td></td>
-<td></td>
+<td>Format: int64 <br />Maximum: 4.294967295e+09 <br />Minimum: 0 <br /></td>
 </tr>
 <tr>
 <td><code>leafASNEnd</code> <em>integer</em></td>
 <td>LeafASNEnd is the last ASN of the range leaves of this Fabric are allocated from</td>
 <td></td>
-<td></td>
+<td>Format: int64 <br />Maximum: 4.294967295e+09 <br />Minimum: 0 <br /></td>
 </tr>
 <tr>
 <td><code>disableBFD</code> <em>boolean</em></td>
@@ -13226,7 +13675,7 @@ Fabrics are not cabled to each other and reach each other by peering as external
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -13250,7 +13699,6 @@ Fabrics are not cabled to each other and reach each other by peering as external
 <p><em>Appears in:</em>
 - <a href="#connbundled">ConnBundled</a>
 - <a href="#conneslag">ConnESLAG</a>
-- <a href="#connmclag">ConnMCLAG</a>
 - <a href="#connunbundled">ConnUnbundled</a></p>
 <table>
 <thead>
@@ -13335,7 +13783,6 @@ Fabrics are not cabled to each other and reach each other by peering as external
 <p><em>Appears in:</em>
 - <a href="#connbundled">ConnBundled</a>
 - <a href="#conneslag">ConnESLAG</a>
-- <a href="#connmclag">ConnMCLAG</a>
 - <a href="#connunbundled">ConnUnbundled</a></p>
 <table>
 <thead>
@@ -13386,7 +13833,7 @@ Fabrics are not cabled to each other and reach each other by peering as external
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -13406,7 +13853,7 @@ Fabrics are not cabled to each other and reach each other by peering as external
 </tbody>
 </table>
 <h4 id="switchboot">SwitchBoot</h4>
-<p>SwitchBoot identifies the switch when it's booted to install the NOS, by serial number or MAC address. Each of them
+<p>SwitchBoot identifies the switch when it's booted to install the <abbr title="Network Operating System">NOS</abbr>, by serial number or MAC address. Each of them
 must be unique across switches.</p>
 <p><em>Appears in:</em>
 - <a href="#switchspec">SwitchSpec</a></p>
@@ -13481,7 +13928,7 @@ must be unique across switches.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -13608,7 +14055,7 @@ Presence of this struct enables the feature; omitting it leaves the ports unprot
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
@@ -13644,6 +14091,12 @@ Presence of this struct enables the feature; omitting it leaves the ports unprot
 <tr>
 <td><code>maxPathsEBGP</code> <em>integer</em></td>
 <td>MaxPathsIBGP defines the maximum number of IBGP paths to be configured</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>l2NexthopGroup</code> <em>boolean</em></td>
+<td>L2NexthopGroup sets the L2_NEXTHOP_GROUP switch resource on Broadcom SONiC, needed on some ASICs (e.g. TD4)<br />to fail over traffic to multihomed (<abbr title="Ethernet Segment Link Aggregation (RFC 7432)">ESLAG</abbr>) servers, at the cost of half the MAC and ARP scale.<br />Left unset, the agent doesn't change it.</td>
 <td></td>
 <td></td>
 </tr>
@@ -13695,7 +14148,7 @@ Presence of this struct enables the feature; omitting it leaves the ports unprot
 </tr>
 <tr>
 <td><code>mclag</code> <em>boolean</em></td>
-<td>MCLAG defines if switch supports MCLAG (with <abbr title="Virtual Extensible LAN, a tunneling protocol that enables network virtualization">VXLAN</abbr>)</td>
+<td>Deprecated: ignored, MCLAG isn't supported anymore. TODO: remove after 26.06 release</td>
 <td></td>
 <td></td>
 </tr>
@@ -13757,13 +14210,13 @@ Only one of Profile or Group can be set</p>
 <tbody>
 <tr>
 <td><code>nos</code> <em>string</em></td>
-<td>NOSName defines how port is named in the NOS</td>
+<td>NOSName defines how port is named in the <abbr title="Network Operating System">NOS</abbr></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td><code>baseNOSName</code> <em>string</em></td>
-<td>BaseNOSName defines the base NOS name that could be used together with the profile to generate the actual NOS name (e.g. breakouts)</td>
+<td>BaseNOSName defines the base <abbr title="Network Operating System">NOS</abbr> name that could be used together with the profile to generate the actual <abbr title="Network Operating System">NOS</abbr> name (e.g. breakouts)</td>
 <td></td>
 <td></td>
 </tr>
@@ -13803,6 +14256,12 @@ Only one of Profile or Group can be set</p>
 <td></td>
 <td></td>
 </tr>
+<tr>
+<td><code>bonus</code> <em>boolean</em></td>
+<td>Bonus defines if the port doesn't count towards the switch max ports (e.g. extra SFP28 ports on some switches)</td>
+<td></td>
+<td></td>
+</tr>
 </tbody>
 </table>
 <h4 id="switchprofileportgroup">SwitchProfilePortGroup</h4>
@@ -13821,7 +14280,7 @@ Only one of Profile or Group can be set</p>
 <tbody>
 <tr>
 <td><code>nos</code> <em>string</em></td>
-<td>NOSName defines how group is named in the NOS</td>
+<td>NOSName defines how group is named in the <abbr title="Network Operating System">NOS</abbr></td>
 <td></td>
 <td></td>
 </tr>
@@ -13895,7 +14354,7 @@ Only one of Profile or Group can be set</p>
 </tr>
 <tr>
 <td><code>supported</code> <em>object (keys:string, values:<a href="#switchprofileportprofilebreakoutmode">SwitchProfilePortProfileBreakoutMode</a>)</em></td>
-<td>Supported defines the supported breakout modes for the profile with the NOS name offsets</td>
+<td>Supported defines the supported breakout modes for the profile with the <abbr title="Network Operating System">NOS</abbr> name offsets</td>
 <td></td>
 <td></td>
 </tr>
@@ -13917,7 +14376,13 @@ Only one of Profile or Group can be set</p>
 <tbody>
 <tr>
 <td><code>offsets</code> <em>string array</em></td>
-<td>Offsets defines the breakout NOS port name offset from the port NOS Name for each breakout mode</td>
+<td>Offsets defines the breakout <abbr title="Network Operating System">NOS</abbr> port name offset from the port <abbr title="Network Operating System">NOS</abbr> Name for each breakout mode</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>disablesPortOffsets</code> <em>string array</em></td>
+<td>DisablesPortOffsets defines the ports disabled by the breakout mode as offsets from the port number (e.g. 1 for the next port), the disabled ports can't be used or configured</td>
 <td></td>
 <td></td>
 </tr>
@@ -14021,13 +14486,13 @@ Only one of Profile or Group can be set</p>
 </tr>
 <tr>
 <td><code>nosType</code> <em>NOSType</em></td>
-<td>NOSType defines the NOS type to be used for the switch</td>
+<td>NOSType defines the <abbr title="Network Operating System">NOS</abbr> type to be used for the switch</td>
 <td></td>
 <td></td>
 </tr>
 <tr>
 <td><code>platform</code> <em>string</em></td>
-<td>Platform is what expected to be request by ONIE and displayed in the NOS</td>
+<td>Platform is what expected to be request by ONIE and displayed in the <abbr title="Network Operating System">NOS</abbr></td>
 <td></td>
 <td></td>
 </tr>
@@ -14039,7 +14504,7 @@ Only one of Profile or Group can be set</p>
 </tr>
 <tr>
 <td><code>maxPorts</code> <em>integer</em></td>
-<td>MaxPorts defines the maximum number of ports (breakouts) allowed for the switch</td>
+<td>MaxPorts defines the maximum number of ports (breakouts) allowed for the switch, bonus ports aren't counted</td>
 <td></td>
 <td></td>
 </tr>
@@ -14085,7 +14550,7 @@ SwitchGroup objects.</p>
 <p><em>Underlying type:</em> <em>string</em></p>
 <p>SwitchRole is the role of the switch, could be spine, server-leaf or border-leaf or mixed-leaf</p>
 <p><em>Validation:</em>
-- Enum: [spine server-leaf border-leaf mixed-leaf virtual-edge]</p>
+- Enum: [spine server-leaf border-leaf mixed-leaf]</p>
 <p><em>Appears in:</em>
 - <a href="#switchspec">SwitchSpec</a></p>
 <table>
@@ -14132,7 +14597,7 @@ SwitchGroup objects.</p>
 <td><code>role</code> <em><a href="#switchrole">SwitchRole</a></em></td>
 <td>Role is the role of the switch, could be spine, server-leaf or border-leaf or mixed-leaf</td>
 <td></td>
-<td>Enum: [spine server-leaf border-leaf mixed-leaf virtual-edge] <br />Required: {} <br /></td>
+<td>Enum: [spine server-leaf border-leaf mixed-leaf] <br />Required: {} <br /></td>
 </tr>
 <tr>
 <td><code>description</code> <em>string</em></td>
@@ -14174,7 +14639,7 @@ SwitchGroup objects.</p>
 <td><code>asn</code> <em>integer</em></td>
 <td>ASN is the ASN of the switch</td>
 <td></td>
-<td></td>
+<td>Format: int64 <br />Maximum: 4.294967295e+09 <br />Minimum: 0 <br /></td>
 </tr>
 <tr>
 <td><code>ip</code> <em>string</em></td>
@@ -14266,34 +14731,6 @@ SwitchGroup objects.</p>
 <p>SwitchStatus defines the observed state of Switch</p>
 <p><em>Appears in:</em>
 - <a href="#switch">Switch</a></p>
-<h4 id="switchtoswitchlink">SwitchToSwitchLink</h4>
-<p>SwitchToSwitchLink defines the switch-to-switch link</p>
-<p><em>Appears in:</em>
-- <a href="#connmclagdomain">ConnMCLAGDomain</a></p>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Description</th>
-<th>Default</th>
-<th>Validation</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>switch1</code> <em><a href="#baseportname">BasePortName</a></em></td>
-<td>Switch1 is the first switch side of the connection</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>switch2</code> <em><a href="#baseportname">BasePortName</a></em></td>
-<td>Switch2 is the second switch side of the connection</td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
 <h4 id="switchtopology">SwitchTopology</h4>
 <p>SwitchTopology is where a Switch sits in the fabric topology</p>
 <p><em>Appears in:</em>
@@ -14347,7 +14784,7 @@ SwitchGroup objects.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta">ObjectMeta</a></em></td>
+<td><code>metadata</code> <em><a href="https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.37/#objectmeta-v1-meta">ObjectMeta</a></em></td>
 <td>Refer to Kubernetes API documentation for fields of <code>metadata</code>.</td>
 <td></td>
 <td></td>
