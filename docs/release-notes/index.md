@@ -4,6 +4,54 @@
     Please consult [this page](../known-limitations/known-limitations.md) for a list of current limitations
     of the Fabric. Unless otherwise stated, these issues affect all the latest versions of Fabric.
 
+## 26.06
+
+Date: December 16, 2026
+
+### Highlights
+
+- NVIDIA Cumulus Linux on Spectrum-X switches is now Generally Available (GA), more details
+  [here](../install-upgrade/supported-devices.md)
+    - NVIDIA SN2201, SN2700, SN3700C, SN4600, SN4600C, SN4700, SN5600 and SN5610 as a spine or leaf
+    - VPCs (L2VNI), VPC and Gateway peering, Host BGP, ESLAG (EVPN MH), BGP and Static Externals
+    - BGP numbered and unnumbered fabric links, and RoCE with adaptive routing on Spectrum-4
+    - Full switch state and monitoring through the API, and Cumulus VX in [VLAB](../vlab/running.md)
+- UfiSpace S9300 is now supported as a spine or leaf
+    - Broadcom TD4-X11, 32xQSFP56DD-400G, 2xSFP28-10G
+- Gateway now reports its ports, transceivers and LLDP neighbors through the API
+    - New `kubectl fabric inspect gateway` command, and Gateways are included in `inspect lldp`, `inspect port` and
+      `inspect connection`
+
+### Other
+
+- Experimental SYN proxy for Gateway protects the flow table from SYN floods using SYN cookies; it's off by default and
+  configured through a Gateway annotation to be always on or on only under pressure (`auto`)
+- New switch agent metrics (Prometheus): RoCE mode, PFC state, pause frames and PFC watchdog stats, as well as NOS and
+  platform information
+- NOS images can be left out of the installer with `hhfab init --user-provided-nos` and managed on the control node
+  with `kubectl hhfab nos versions|upload|delete`
+
+### Notes
+
+- Upgrade is supported only from 26.05.x
+- Upgrade is now refused if Fabricator has version overrides (`spec.overrides`) that don't match the installer, as
+  they would keep pinning components to the old versions; to keep them anyway, run
+  `hhfab-recipe upgrade --overrides=accept`
+- Fabric ASNs and BFD settings in the Fabricator config are deprecated and ignored, they're taken from the `Fabric`
+  object since 26.05 (see [multi-fabric](../user-guide/multi-fabric.md))
+
+### Software versions
+
+- fabricator/hhfab: v0.52.3
+- fabric: v0.148.2
+    - broadcom sonic: v4.5.2
+    - nvidia cumulus linux: v5.19.0
+- gateway:
+    - dataplane: v0.41.1
+    - frr: v0.41.1 (based on FRR 10.7.1, patched)
+- flatcar: v4757.2.4
+- k8s (k3s): v1.37.3-k3s1
+
 ## 26.05
 
 Date: November 5, 2026
