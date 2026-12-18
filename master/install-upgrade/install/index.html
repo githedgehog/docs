@@ -672,6 +672,15 @@ You're not viewing the latest version.
 </li>
       
         <li class="md-nav__item">
+  <a href="#nvidia-cumulus-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      NVIDIA Cumulus Linux
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#install-gateway-node" class="md-nav__link">
     <span class="md-ellipsis">
       Install Gateway Node
@@ -2018,6 +2027,15 @@ You're not viewing the latest version.
 </li>
       
         <li class="md-nav__item">
+  <a href="#nvidia-cumulus-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      NVIDIA Cumulus Linux
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#install-gateway-node" class="md-nav__link">
     <span class="md-ellipsis">
       Install Gateway Node
@@ -2081,6 +2099,7 @@ preparation and configuration. To install the VLAB see <a href="../../vlab/overv
 <li>Boot the node off the media to initiate the installation</li>
 </ol>
 </li>
+<li><a href="#nvidia-cumulus-linux">Upload NVIDIA Cumulus Linux image</a> to the Control Node, if the Fabric has NVIDIA switches</li>
 <li><a href="#install-gateway-node">Install Gateway Node</a><ol>
 <li>Attach the ISO or insert USB drive with gateway-os image to the gateway node</li>
 <li>Boot the node off the media to initiate the installation</li>
@@ -2118,7 +2137,11 @@ the image can be <a href="#write-usb-image-to-disk">written to USB media</a> and
 physically attached to the server.</p>
 <h3 id="hhfab-commands-to-make-a-bootable-image">HHFAB commands to make a bootable image</h3>
 <ol>
-<li><code>hhfab init --wiring wiring-lab.yaml</code></li>
+<li><code>hhfab init --wiring wiring-lab.yaml</code><ol>
+<li>If the Fabric has NVIDIA switches, add <code>--include-cumulus --user-provided-nos</code>, see
+   <a href="#nvidia-cumulus-linux">NVIDIA Cumulus Linux</a></li>
+</ol>
+</li>
 <li>The <code>init</code> command generates a <code>fab.yaml</code> file, edit the <code>fab.yaml</code> file for your needs, specifically:<ol>
 <li>Ensure the correct boot disk (e.g. <code>/dev/sda</code>) and control node NIC names are supplied</li>
 <li>Ensure that the <code>name:</code> field under <code>kind: ControlNode</code> is the desired host name,
@@ -2213,6 +2236,45 @@ IT network. It provides SSH access to the host operating system on the control n
 - the logs of the pod will be displayed showing the <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> lease process
 - use the switches screen of <code>k9s</code> to see the heartbeat column to verify the connection between switch and controller.
     - to see the switches type <code>:switches</code> (like a vim command) into <code>k9s</code></p>
+<h2 id="nvidia-cumulus-linux">NVIDIA Cumulus Linux</h2>
+<p>NVIDIA Cumulus Linux images can't be redistributed, so they're never included in the installer. A Fabric with NVIDIA
+switches must always be initialized with <code>--include-cumulus</code> and <code>--user-provided-nos</code>, and the Cumulus Linux image is
+uploaded to the control node after it's installed:</p>
+<ol>
+<li>
+<p>Generate the configuration without <abbr title="Network Operating System">NOS</abbr> images in the installer, then build and install the control node as usual</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="go">hhfab init --wiring wiring-lab.yaml --include-cumulus --user-provided-nos</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Once the control node is installed, check which <abbr title="Network Operating System">NOS</abbr> versions the Fabric uses and whether they're uploaded</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">core@control-1 ~ $ </span>kubectl<span class="w"> </span>hhfab<span class="w"> </span>nos<span class="w"> </span>versions
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">NOS          VERSION  UPLOADED</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="go">cumulus-mlx  v5.19.0  no</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Download the Cumulus Linux image of exactly that version for NVIDIA Spectrum switches (e.g.
+   <code>cumulus-linux-5.19.0-mlx-amd64.bin</code>) from the
+   <a href="https://enterprise-support.nvidia.com/s/downloads">NVIDIA Enterprise support portal</a> and copy it to the control
+   node, e.g. using <code>scp</code></p>
+</li>
+<li>
+<p>Upload the image, using the <abbr title="Network Operating System">NOS</abbr> name and version exactly as <code>kubectl hhfab nos versions</code> shows them</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">core@control-1 ~ $ </span>kubectl<span class="w"> </span>hhfab<span class="w"> </span>nos<span class="w"> </span>upload<span class="w"> </span>cumulus-mlx<span class="w"> </span>v5.19.0<span class="w"> </span>cumulus-linux-5.19.0-mlx-amd64.bin
+</span></code></pre></div>
+</li>
+<li>
+<p>Make sure <code>kubectl hhfab nos versions</code> now shows the image as uploaded</p>
+</li>
+</ol>
+<p>Switches waiting in ONIE Install Mode keep retrying until the image is uploaded, the control node checks for missing
+images every 5 minutes, so a switch may take up to 5 minutes after the upload to start installing. The Cumulus Linux
+version used by each release is listed in the Software Versions section of the
+<a href="../../release-notes/">release notes</a>.</p>
+<p>An uploaded version can't be replaced; to remove one uploaded by mistake, use
+<code>kubectl hhfab nos delete cumulus-mlx &lt;version&gt;</code>. Upgrades don't upload <abbr title="Network Operating System">NOS</abbr> images either: if a new release uses a
+newer Cumulus Linux version, upload it after the upgrade the same way, switches only get it when they're reinstalled.</p>
 <h2 id="install-gateway-node">Install Gateway Node</h2>
 <p>All of the management of the gateway node is provided through the control node. The management
 network of the gateway node should reside on the same management network as the
@@ -2254,10 +2316,10 @@ image is also available, if it can be physically attached to the server.</p>
 <li>
 <p>Confirm that the control node and gateway node are communicating, from the
    control node, see that the gateway <code>STATUS</code> is <code>Ready</code>:
-<div class="language-console highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">core@control-1 ~ $ </span>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="go">NAME        STATUS   ROLES                AGE    VERSION</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="go">control-1   Ready    control-plane,etcd   2d2h   v1.34.1+k3s1</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="go">gateway-1   Ready    &lt;none&gt;               2d2h   v1.34.1+k3s1</span>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gp">core@control-1 ~ $ </span>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="go">NAME        STATUS   ROLES                AGE    VERSION</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="go">control-1   Ready    control-plane,etcd   2d2h   v1.34.1+k3s1</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="go">gateway-1   Ready    &lt;none&gt;               2d2h   v1.34.1+k3s1</span>
 </span></code></pre></div></p>
 </li>
 </ol>
@@ -2283,7 +2345,7 @@ image is also available, if it can be physically attached to the server.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 12, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 18, 2026</span>
   </span>
 
     
