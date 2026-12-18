@@ -29,6 +29,7 @@ The main steps to install Fabric are:
 1. [Install Control Node](#install-control-node)
     1. Attach the ISO or insert USB drive with control-os image to the Fabric Control Node
     1. Boot the node off the media to initiate the installation
+1. [Upload NVIDIA Cumulus Linux image](#nvidia-cumulus-linux) to the Control Node, if the Fabric has NVIDIA switches
 1. [Install Gateway Node](#install-gateway-node)
     1. Attach the ISO or insert USB drive with gateway-os image to the gateway node
     1. Boot the node off the media to initiate the installation
@@ -64,6 +65,8 @@ physically attached to the server.
 ### HHFAB commands to make a bootable image
 
 1. `hhfab init --wiring wiring-lab.yaml`
+    1. If the Fabric has NVIDIA switches, add `--include-cumulus --user-provided-nos`, see
+       [NVIDIA Cumulus Linux](#nvidia-cumulus-linux)
 1. The `init` command generates a `fab.yaml` file, edit the `fab.yaml` file for your needs, specifically:
     1. Ensure the correct boot disk (e.g. `/dev/sda`) and control node NIC names are supplied
     1. Ensure that the `name:` field under `kind: ControlNode` is the desired host name,
@@ -145,6 +148,48 @@ At this stage, the fabric hands out DHCP addresses to the switches via the manag
 - the logs of the pod will be displayed showing the DHCP lease process
 - use the switches screen of `k9s` to see the heartbeat column to verify the connection between switch and controller.
     - to see the switches type `:switches` (like a vim command) into `k9s`
+
+## NVIDIA Cumulus Linux
+
+NVIDIA Cumulus Linux images can't be redistributed, so they're never included in the installer. A Fabric with NVIDIA
+switches must always be initialized with `--include-cumulus` and `--user-provided-nos`, and the Cumulus Linux image is
+uploaded to the control node after it's installed:
+
+1. Generate the configuration without NOS images in the installer, then build and install the control node as usual
+
+    ```console
+    hhfab init --wiring wiring-lab.yaml --include-cumulus --user-provided-nos
+    ```
+
+1. Once the control node is installed, check which NOS versions the Fabric uses and whether they're uploaded
+
+    ```console
+    core@control-1 ~ $ kubectl hhfab nos versions
+    NOS          VERSION  UPLOADED
+    cumulus-mlx  v5.19.0  no
+    ```
+
+1. Download the Cumulus Linux image of exactly that version for NVIDIA Spectrum switches (e.g.
+   `cumulus-linux-5.19.0-mlx-amd64.bin`) from the
+   [NVIDIA Enterprise support portal](https://enterprise-support.nvidia.com/s/downloads) and copy it to the control
+   node, e.g. using `scp`
+
+1. Upload the image, using the NOS name and version exactly as `kubectl hhfab nos versions` shows them
+
+    ```console
+    core@control-1 ~ $ kubectl hhfab nos upload cumulus-mlx v5.19.0 cumulus-linux-5.19.0-mlx-amd64.bin
+    ```
+
+1. Make sure `kubectl hhfab nos versions` now shows the image as uploaded
+
+Switches waiting in ONIE Install Mode keep retrying until the image is uploaded, the control node checks for missing
+images every 5 minutes, so a switch may take up to 5 minutes after the upload to start installing. The Cumulus Linux
+version used by each release is listed in the Software Versions section of the
+[release notes](../release-notes/index.md).
+
+An uploaded version can't be replaced; to remove one uploaded by mistake, use
+`kubectl hhfab nos delete cumulus-mlx <version>`. Upgrades don't upload NOS images either: if a new release uses a
+newer Cumulus Linux version, upload it after the upgrade the same way, switches only get it when they're reinstalled.
 
 ## Install Gateway Node
 

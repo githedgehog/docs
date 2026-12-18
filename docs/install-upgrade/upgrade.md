@@ -45,6 +45,9 @@ objects are refused until it's done. Check that it's `Ready` with `kubectl get f
 Check the [release notes](../release-notes/index.md) for your version to see if a [SONiC
 Upgrade](#upgrade-sonic) is available.
 
+If your fabric has NVIDIA switches, [upload the NVIDIA Cumulus Linux image](#upgrade-nvidia-cumulus-linux) of the new
+release after the control node upgrade, as it's not included in the upgrade package.
+
 ### Upgrade gateway nodes
 
 If your fabric has gateway nodes, upgrade them after the control node upgrade has finished.
@@ -114,3 +117,28 @@ switch reinstall --name switch-name`. The switch will be gracefully shutdown,
 and reboot into the `ONIE` boot environment for reinstallation. After the
 switch boots the hedgehog agent will automatically restore the configuration
 and traffic will resume without user intervention.
+
+## Upgrade NVIDIA Cumulus Linux
+
+NVIDIA Cumulus Linux images are never included in the upgrade package (see
+[NVIDIA Cumulus Linux](install.md#nvidia-cumulus-linux)). After the control node upgrade, check whether the new release
+uses a Cumulus Linux version that isn't uploaded yet:
+
+```console
+core@control-1 ~ $ kubectl hhfab nos versions
+NOS          VERSION  UPLOADED
+cumulus-mlx  v5.19.0  no
+```
+
+If it isn't uploaded, download the Cumulus Linux image of exactly that version for NVIDIA Spectrum switches (e.g.
+`cumulus-linux-5.19.0-mlx-amd64.bin`) from the
+[NVIDIA Enterprise support portal](https://enterprise-support.nvidia.com/s/downloads), copy it to the control node
+and upload it:
+
+```console
+core@control-1 ~ $ kubectl hhfab nos upload cumulus-mlx v5.19.0 cumulus-linux-5.19.0-mlx-amd64.bin
+```
+
+Switches keep running their current Cumulus Linux version until they're reinstalled. As with SONiC, reinstalling a
+switch interrupts its traffic, so schedule a maintenance window and reinstall the switches one at a time with
+`kubectl fabric switch reinstall --name switch-name` once the new image is uploaded.
