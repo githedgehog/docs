@@ -7,6 +7,7 @@ working hard to address:
 * [Configuration not allowed when port is member of PortChannel](#configuration-not-allowed-when-port-is-member-of-portchannel)
 * [Breakout and CMIS transceiver initialization issues on DS5000](#breakout-and-cmis-transceiver-initialization-issues-on-ds5000)
 * [Traffic gets black-holed for up to 1 minute if a host changes IP within its L3VNI VPC subnet](#traffic-gets-black-holed-for-up-to-1-minute-if-a-host-changes-ip-within-its-l3vni-vpc-subnet)
+* [BFD stays down after a gateway link moves to another SONiC switch port](#bfd-stays-down-after-a-gateway-link-moves-to-another-sonic-switch-port)
 
 ### Deleting a VPC and creating a new one right away can cause the agent to fail
 
@@ -96,3 +97,50 @@ In the remote leaf, a log like the following one can be observed, where `10.10.9
 #### Known workarounds
 
 The black-hole will resolve itself after a minute at most, when the old neighbor ages out. As a defensive measure, users can configure [static DHCP leases](../user-guide/dhcp.md#static-leases) to ensure that hosts will always receive the same IP address and prevent the issue from happening.
+
+### BFD stays down after a gateway link moves to another SONiC switch port
+
+When a gateway link moves to another port of the same SONiC switch and keeps its IP addresses, BGP comes back on the new
+port, but the BFD session stays on the old one and stays down. Without BFD, a failure on that link can take up to 9
+seconds to detect, instead of 900 ms. This is due to a defect in SONiC 4.5.2.
+
+#### Diagnosing this issue
+
+Check the state of BFD and BGP on the gateway links of all switches:
+
+```bash
+kubectl fabric inspect bfd
+kubectl fabric inspect bgp
+```
+
+If a gateway link that was moved has BGP `established` but BFD `down`, the switch has this issue.
+
+#### Known workarounds
+
+Delete the `Connection` of the link and create it again. BGP on that link is down until the switch has applied the
+new `Connection`, so make sure that the gateway has another working link first. For example, for `gateway-1` connected to
+`spine-1`:
+
+1. Save the `Connection` and delete it:
+
+    ```bash
+    kubectl get connection spine-1--gateway--gateway-1 -o yaml > connection.yaml
+    kubectl delete connection spine-1--gateway--gateway-1
+    ```
+
+2. Wait until the switch has applied the change. `APPLIEDG` and `CURRENTG` have to be equal, and higher than before:
+
+    ```bash
+    kubectl get agent spine-1
+    ```
+
+3. Create the `Connection` again:
+
+    ```bash
+    kubectl apply -f connection.yaml
+    ```
+
+BFD comes up on the new port together with BGP.
+
+To avoid the issue when moving a link, delete its `Connection` before moving the cable, wait until the switch has applied
+the change, and create the `Connection` again with the new port.
