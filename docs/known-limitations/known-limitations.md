@@ -7,6 +7,7 @@ working hard to address:
 * [Configuration not allowed when port is member of PortChannel](#configuration-not-allowed-when-port-is-member-of-portchannel)
 * [Breakout and CMIS transceiver initialization issues on DS5000](#breakout-and-cmis-transceiver-initialization-issues-on-ds5000)
 * [Traffic gets black-holed for up to 1 minute if a host changes IP within its L3VNI VPC subnet](#traffic-gets-black-holed-for-up-to-1-minute-if-a-host-changes-ip-within-its-l3vni-vpc-subnet)
+* [BFD sessions can flap on SONiC switches with a long uptime](#bfd-sessions-can-flap-on-sonic-switches-with-a-long-uptime)
 
 ### Deleting a VPC and creating a new one right away can cause the agent to fail
 
@@ -96,3 +97,38 @@ In the remote leaf, a log like the following one can be observed, where `10.10.9
 #### Known workarounds
 
 The black-hole will resolve itself after a minute at most, when the old neighbor ages out. As a defensive measure, users can configure [static DHCP leases](../user-guide/dhcp.md#static-leases) to ensure that hosts will always receive the same IP address and prevent the issue from happening.
+
+### BFD sessions can flap on SONiC switches with a long uptime
+
+On a SONiC switch that has been up for months, the BFD and BGP sessions to its neighbors can go down for a few seconds,
+repeatedly. Traffic through the switch can be interrupted each time. The ports stay up.
+
+The Fabric agent makes systemd reload its configuration every 2 minutes. On SONiC 4.5.2, the reload gets slower as the
+kernel's cache of file names grows, and it can end up blocking the switch CPUs for longer than the BFD timeout (900 ms).
+
+#### Diagnosing this issue
+
+List the uptime and the number of BFD failures per neighbor of every switch:
+
+```bash
+kubectl get agents -o json | jq -r '.items[] | [.metadata.name, .status.state.nos.uptime, ([.status.state.bfdPeers.default // {} | .[] | .fails // 0] | join(" "))] | @tsv'
+```
+
+An affected switch has hundreds or thousands of failures towards all its neighbors. The counters start again when a
+switch reboots.
+
+On that switch, `/var/log/syslog` will contain lines similar to the following ones, about 1 second apart:
+
+><code>NOTICE systemd[1]: /lib/systemd/system/config-setup.service:10: Standard output type syslog is obsolete, automatically updating to journal. Please update your unit file, and consider removing the setting altogether.</code>
+
+><code>NOTICE bgp#bfdd[254]: [V4DMJ-E51A9] session-id: 2870552950 state-change: [mhop:no peer:fe80::a21a:e3ff:fe79:5537 local:fe80::7686:e2ff:fe5e:d927 vrf:default ifname:Ethernet2] up -> down reason:control-expired</code>
+
+#### Known workarounds
+
+Clear the cache on the affected switch. No reboot is needed:
+
+```
+admin@s5248-01:~$ sudo sh -c 'echo 2 > /proc/sys/vm/drop_caches'
+```
+
+The cache fills again over time, so the issue can come back after some months of uptime.
